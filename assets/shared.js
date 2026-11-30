@@ -7,43 +7,59 @@
 (function () {
     'use strict';
 
-    // 1. 개편된 권장 메뉴 구조 정의
+    // 1. 개편된 4개 그룹 네비게이션 구조 정의 (홈 | 강의 내용 | 실습 결과 | 기말 과제 | 음악 ON/OFF)
     const NAV_CONFIG = {
         singlesLeft: [
-            { id: 'home', href: 'index.html', label: '홈', subtitle: '소개 & 핵심 결과물' }
+            { id: 'home', href: 'index.html', label: '홈', subtitle: '소개 & 전체 요약' }
         ],
         groups: [
             {
-                id: 'final-project',
-                label: '기말 프로젝트',
-                badge: 'PBL 04',
-                highlight: true,
-                childIds: ['p4-overview', 'data', 'p4-media', 'p4-ebook', 'p4-flipbook', 'p4-downloads'],
+                id: 'lecture-notes',
+                label: '강의 내용',
+                badge: '9개 주제',
+                allHref: 'notes.html',
+                childIds: ['notes', 'ai-genai', 'prompt-engineering', 'ai-tools', 'notebooklm', 'report-generation', 'research-analysis', 'data-analysis', 'image-video', 'bgm-generation'],
                 items: [
-                    { id: 'p4-overview', href: 'data.html#p4-overview', label: '1. P4 프로젝트 개요', desc: '신선식품 시간 제약과 비대칭 비용 딜레마', icon: '🎯' },
-                    { id: 'data', href: 'data.html#analysis', label: '2. 데이터 분석 및 최종 보고서', desc: '쿠팡 PBL 04 머신러닝 & Newsvendor 발주 최적화', icon: '📊' },
-                    { id: 'p4-media', href: 'p4-analysis/media.html', label: '3. P4 AI 영상 및 Motion Effect', desc: 'Full HD 콘셉트 영상, 6종 갤러리 & 모션', icon: '🎬' },
-                    { id: 'p4-ebook', href: 'p4-analysis/index.html', label: '4. 상세 Web E-book', desc: '8개 챕터 디지털 모노그래프 & PDF 인쇄 지원', icon: '📖' },
-                    { id: 'p4-flipbook', href: 'p4-analysis/index.html#p4-book-section', label: '5. 3D Flipbook', desc: '실제 책장 넘김 양장본 뷰어 & 모달 재생', icon: '📘' },
-                    { id: 'p4-downloads', href: 'data.html#deliverables', label: '6. 원본 데이터·코드·결과물', desc: 'CSV 원본, analysis.py, 독립 감사 로그 전수 공개', icon: '💾' }
+                    { id: 'ai-genai', href: 'notes.html#ai-genai', label: '1. AI와 생성형 AI', desc: 'AI 발전사, 분류와 생성, 비즈니스 도입 원칙', icon: '🧠' },
+                    { id: 'prompt-engineering', href: 'notes.html#prompt-engineering', label: '2. 프롬프트 엔지니어링', desc: '명확성, 역할, Few-shot, Chain-of-Thought', icon: '💬' },
+                    { id: 'ai-tools', href: 'notes.html#ai-tools', label: '3. 생성형 AI 도구', desc: 'Text·Image·Music·Video 모달리티별 비교', icon: '🛠️' },
+                    { id: 'notebooklm', href: 'notes.html#notebooklm', label: '4. NotebookLM', desc: '소스 기반 연구조교, Grounded 환각 방지', icon: '📓' },
+                    { id: 'report-generation', href: 'notes.html#report-generation', label: '5. 보고서 작성', desc: '보고서 7대 구성요소, LLM 협업 문서화', icon: '📑' },
+                    { id: 'research-analysis', href: 'notes.html#research-analysis', label: '6. 자료 조사 및 분석', desc: '목표 수립, 계획, 멀티스텝 리서치 루프', icon: '🔍' },
+                    { id: 'data-analysis', href: 'notes.html#data-analysis', label: '7. 데이터 분석', desc: '데이터 정제, 탐색적 분석, 차트 시각화', icon: '📊' },
+                    { id: 'image-video', href: 'notes.html#image-video', label: '8. 이미지·영상 제작', desc: '카드뉴스, 캐릭터 시트, 키프레임 연속성', icon: '🎨' },
+                    { id: 'bgm-generation', href: 'notes.html#bgm-generation', label: '9. 배경음악 제작', desc: '비즈니스 음악 프롬프트, 웹 오디오 합성', icon: '🎵' }
                 ]
             },
             {
                 id: 'ai-practice',
-                label: 'AI 실습 아카이브',
+                label: '실습 결과',
                 badge: '4종 실습',
-                childIds: ['reports', 'video', 'agent', 'ebook-studio'],
+                childIds: ['reports', 'agent', 'video', 'ebook-studio'],
                 items: [
-                    { id: 'reports', href: 'reports.html', label: '문서·보고서 및 발표자료 자동화', desc: '환각 방지 프롬프트 · Claude XML PPTX/HWPX 스킬', icon: '📄' },
-                    { id: 'video', href: 'video.html', label: 'AI 이미지·영상·모션 제작', desc: '키프레임 연속성 통제 · 상업용 광고 영상 렌더링', icon: '🎥' },
-                    { id: 'agent', href: 'agent.html', label: '인터랙티브 AI 및 에이전트', desc: 'Google GEMS · Grill-me 역질문 카드뉴스 에디터', icon: '🤖' },
-                    { id: 'ebook-studio', href: 'ebook/index.html', label: '전자책 제작 실습 (3D Flipbook)', desc: '한국 메모리 반도체 플립북 및 PDF-to-eBook 스튜디오', icon: '📘' }
+                    { id: 'reports', href: 'reports.html', label: '보고서·발표자료', desc: '글로벌 기업 인사관리 보고서(18,193자) 및 슬라이드', icon: '📄' },
+                    { id: 'agent', href: 'agent.html', label: 'AI 도구 활용', desc: 'Google GEMS 카드뉴스 에디터 & 역질문 프롬프트', icon: '🤖' },
+                    { id: 'video', href: 'video.html', label: '이미지·영상 제작', desc: '캐릭터 시트, 20초 스타벅스컵 연속성, 모션 실습', icon: '🎥' },
+                    { id: 'ebook-studio', href: 'ebook/index.html', label: '전자책 제작', desc: '한국 메모리 반도체 3D Flipbook & 뷰어', icon: '📘' }
+                ]
+            },
+            {
+                id: 'final-project',
+                label: '기말 과제',
+                badge: 'PBL 04',
+                highlight: true,
+                childIds: ['p4-overview', 'data', 'p4-report', 'p4-media', 'p4-ebook', 'p4-flipbook', 'p4-downloads'],
+                items: [
+                    { id: 'p4-overview', href: 'data.html#p4-overview', label: '과제 개요', desc: '신선식품 폐기·품절 딜레마 및 연구 과제 설정', icon: '🎯' },
+                    { id: 'data', href: 'data.html#analysis', label: '데이터 분석', desc: '30개 SKU 10,860건 HistGradientBoosting 머신러닝', icon: '📊' },
+                    { id: 'p4-report', href: 'data.html#report', label: '분석보고서', desc: 'Newsvendor 재고 최적화 및 폐기손실 53.1% 절감', icon: '📑' },
+                    { id: 'p4-media', href: 'p4-analysis/media.html', label: '영상 제작', desc: 'P4 콘셉트 모션 영상 및 6종 원본 그래픽', icon: '🎬' },
+                    { id: 'p4-ebook', href: 'p4-analysis/index.html', label: '전자책 (Web & 3D)', desc: '8개 챕터 Web E-book 및 28페이지 3D 책장 넘김', icon: '📖' },
+                    { id: 'p4-downloads', href: 'data.html#deliverables', label: '원본 자료', desc: 'CSV 원본, Python 분석 코드, AI 감사 로그', icon: '💾' }
                 ]
             }
         ],
-        singlesRight: [
-            { id: 'notes', href: 'notes.html', label: '강의 기록', subtitle: '주차별 필기 & 공식 강의자료' }
-        ]
+        singlesRight: []
     };
 
     // 전역 오디오 객체
@@ -235,9 +251,10 @@
                         </svg>
                     </button>
                     <!-- Dropdown Menu -->
-                    <div class="dropdown-menu absolute right-0 mt-2 w-72 origin-top-right rounded-2xl border border-slate-200 bg-white p-2 shadow-xl ring-1 ring-slate-950/5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-                        <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
-                            ${group.label} · ${group.badge}
+                    <div class="dropdown-menu absolute right-0 mt-2 w-76 max-h-[85vh] overflow-y-auto origin-top-right rounded-2xl border border-slate-200 bg-white p-2 shadow-xl ring-1 ring-slate-950/5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                        <div class="flex items-center justify-between px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
+                            <span>${group.label} · ${group.badge}</span>
+                            ${group.allHref ? `<a href="${resolveHref(group.allHref)}" class="text-blue-600 hover:text-blue-800 text-[11px] font-medium normal-case">전체 보기 →</a>` : ''}
                         </div>
                         <div class="space-y-0.5">
                             ${itemsList}
@@ -247,7 +264,7 @@
             `;
         }).join('');
 
-        // 3) 우측 단일 메뉴 (강의 기록)
+        // 3) 우측 단일 메뉴
         const rightSinglesHtml = NAV_CONFIG.singlesRight.map(item => {
             const isActive = item.id === activeId;
             return `
@@ -275,14 +292,10 @@
 
             return `
                 <div class="pt-2.5 mt-2.5 border-t border-slate-100">
-                    <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">${group.label} · ${group.badge}</div>
-                    <div class="space-y-1 mt-1">
-                        ${items}
+                    <div class="flex items-center justify-between px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        <span>${group.label} · ${group.badge}</span>
+                        ${group.allHref ? `<a href="${resolveHref(group.allHref)}" class="text-blue-600 text-xs normal-case font-medium">전체 보기 →</a>` : ''}
                     </div>
-                </div>
-            `;
-        }).join('');
-                    <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">${group.label} · ${group.badge}</div>
                     <div class="space-y-1 mt-1">
                         ${items}
                     </div>
@@ -331,7 +344,7 @@
                 </div>
 
                 <!-- Mobile Menu Container -->
-                <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-4 py-3 lg:hidden shadow-lg">
+                <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-4 py-3 lg:hidden shadow-lg max-h-[80vh] overflow-y-auto">
                     <div class="space-y-1">
                         <a href="${resolveHref('index.html')}" class="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium ${
                             activeId === 'home' ? 'bg-slate-900 text-white font-semibold' : 'text-slate-700 hover:bg-slate-100'
@@ -340,14 +353,6 @@
                             <span class="text-xs opacity-50">→</span>
                         </a>
                         ${mobileGroupsHtml}
-                        <div class="pt-2 mt-2 border-t border-slate-100">
-                            <a href="${resolveHref('notes.html')}" class="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium ${
-                                activeId === 'notes' ? 'bg-slate-900 text-white font-semibold' : 'text-slate-700 hover:bg-slate-100'
-                            }">
-                                <span>강의 기록 (주차별 필기 &amp; 공식 자료)</span>
-                                <span class="text-xs opacity-50">→</span>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </nav>
@@ -398,44 +403,62 @@
             <footer class="border-t border-slate-200/80 bg-white py-12 text-xs text-slate-600">
                 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
-                        <div class="md:col-span-5 space-y-3">
+                        <div class="md:col-span-4 space-y-3">
                             <div class="flex items-center gap-2">
                                 <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-white">AI</span>
-                                <span class="font-bold text-slate-900 text-sm">AI 스마트워크 학기 최종 포트폴리오</span>
+                                <span class="font-bold text-slate-900 text-sm">AI 스마트워크 학기 포트폴리오</span>
                             </div>
                             <p class="text-slate-500 leading-relaxed text-xs">
-                                한림대학교 2026학년도 2학기 AI 스마트워크 과목의 한 학기 전체 연구 및 실습 결과물을 집대성한 포트폴리오입니다.
-                                모든 결과물은 실제 저장소 내 물리 파일 및 파이썬 분석 파이프라인을 근거로 작성되었습니다.
+                                한림대학교 2026학년도 2학기 AI 스마트워크 과목의 수업 내용과 실습 결과물을 정리한 포트폴리오입니다.
+                                모든 내용은 실제 제공된 강의자료 및 작성된 보고서·데이터 파일을 근거로 정리되었습니다.
                             </p>
-                            <p class="font-mono text-[11px] text-slate-400">
-                                지도교수: 황현석 교수님 · 경영대학 | 작성자: 20213528 이종건
+                            <p class="font-mono text-[11px] text-slate-500">
+                                지도교수: 황현석 교수님 (경영대학)<br>
+                                작성자: 20213528 이종건 (생명과학과 · 경영학과)
                             </p>
                         </div>
                         <div class="md:col-span-3 space-y-2">
-                            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">기말 프로젝트 바로가기</h4>
-                            <ul class="space-y-1.5 text-slate-500">
-                                <li><a href="${resolveHref('data.html#p4-overview')}" class="hover:text-blue-600 transition">1. P4 프로젝트 개요</a></li>
-                                <li><a href="${resolveHref('data.html#analysis')}" class="hover:text-blue-600 transition">2. 데이터 분석 및 최종 보고서</a></li>
-                                <li><a href="${resolveHref('p4-analysis/media.html')}" class="hover:text-blue-600 transition">3. P4 AI 영상 및 Motion Effect</a></li>
-                                <li><a href="${resolveHref('p4-analysis/index.html')}" class="hover:text-blue-600 transition">4. 상세 Web E-book</a></li>
-                                <li><a href="${resolveHref('p4-analysis/index.html#p4-book-section')}" class="hover:text-blue-600 transition">5. 3D Flipbook</a></li>
-                                <li><a href="${resolveHref('data.html#deliverables')}" class="hover:text-blue-600 transition">6. 원본 데이터·코드·결과물</a></li>
+                            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">강의 내용</h4>
+                            <ul class="space-y-1 text-slate-500">
+                                <li><a href="${resolveHref('notes.html#ai-genai')}" class="hover:text-blue-600 transition">1. AI와 생성형 AI</a></li>
+                                <li><a href="${resolveHref('notes.html#prompt-engineering')}" class="hover:text-blue-600 transition">2. 프롬프트 엔지니어링</a></li>
+                                <li><a href="${resolveHref('notes.html#ai-tools')}" class="hover:text-blue-600 transition">3. 생성형 AI 도구</a></li>
+                                <li><a href="${resolveHref('notes.html#notebooklm')}" class="hover:text-blue-600 transition">4. NotebookLM</a></li>
+                                <li><a href="${resolveHref('notes.html#report-generation')}" class="hover:text-blue-600 transition">5. 보고서 작성</a></li>
+                                <li><a href="${resolveHref('notes.html#research-analysis')}" class="hover:text-blue-600 transition">6. 자료 조사 및 분석</a></li>
+                                <li><a href="${resolveHref('notes.html#data-analysis')}" class="hover:text-blue-600 transition">7. 데이터 분석</a></li>
+                                <li><a href="${resolveHref('notes.html#image-video')}" class="hover:text-blue-600 transition">8. 이미지·영상 제작</a></li>
+                                <li><a href="${resolveHref('notes.html#bgm-generation')}" class="hover:text-blue-600 transition">9. 배경음악 제작</a></li>
                             </ul>
                         </div>
-                        <div class="md:col-span-4 space-y-2">
-                            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">학술 정합성 및 오픈 데이터</h4>
-                            <p class="text-[11px] text-slate-500 leading-relaxed">
-                                P4 실습 데이터는 학업용 가상 시나리오 데이터셋(10,860건)이며, 모든 수치는 <code class="font-mono text-blue-700">analysis.py</code> 및 <code class="font-mono text-blue-700">AI_REVIEW_LOG.md</code>를 통해 100% 재현 가능합니다.
-                            </p>
+                        <div class="md:col-span-2 space-y-2">
+                            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">실습 결과</h4>
+                            <ul class="space-y-1.5 text-slate-500">
+                                <li><a href="${resolveHref('reports.html')}" class="hover:text-blue-600 transition">보고서·발표자료</a></li>
+                                <li><a href="${resolveHref('agent.html')}" class="hover:text-blue-600 transition">AI 도구 활용</a></li>
+                                <li><a href="${resolveHref('video.html')}" class="hover:text-blue-600 transition">이미지·영상 제작</a></li>
+                                <li><a href="${resolveHref('ebook/index.html')}" class="hover:text-blue-600 transition">전자책 제작</a></li>
+                            </ul>
+                        </div>
+                        <div class="md:col-span-3 space-y-2">
+                            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">기말 과제</h4>
+                            <ul class="space-y-1.5 text-slate-500">
+                                <li><a href="${resolveHref('data.html#p4-overview')}" class="hover:text-blue-600 transition">과제 개요</a></li>
+                                <li><a href="${resolveHref('data.html#analysis')}" class="hover:text-blue-600 transition">데이터 분석</a></li>
+                                <li><a href="${resolveHref('data.html#report')}" class="hover:text-blue-600 transition">분석보고서</a></li>
+                                <li><a href="${resolveHref('p4-analysis/media.html')}" class="hover:text-blue-600 transition">영상 제작</a></li>
+                                <li><a href="${resolveHref('p4-analysis/index.html')}" class="hover:text-blue-600 transition">전자책 (Web & 3D)</a></li>
+                                <li><a href="${resolveHref('data.html#deliverables')}" class="hover:text-blue-600 transition">원본 자료</a></li>
+                            </ul>
                             <div class="pt-2 flex flex-wrap gap-2 text-[11px]">
-                                <a href="${resolveHref('CONTENT_SOURCES.md')}" target="_blank" class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-slate-700 hover:bg-slate-100">근거 자료 명세서 (MD) ↗</a>
+                                <a href="${resolveHref('CONTENT_SOURCES.md')}" target="_blank" class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-slate-700 hover:bg-slate-100">근거 자료 명세서 ↗</a>
                                 <a href="${resolveHref('CV_Jonggeon_Lee.docx')}" download class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-slate-700 hover:bg-slate-100">이종건 CV ↓</a>
                             </div>
                         </div>
                     </div>
                     <div class="mt-8 border-t border-slate-100 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-2">
-                        <span>© 2026 Jonggeon Lee. All rights reserved.</span>
-                        <span>Designed with Clean Academic Editorial System</span>
+                        <span>© 2026 이종건 (한림대학교). 수업 과제물 포트폴리오.</span>
+                        <span>AI 스마트워크 (지도교수 황현석)</span>
                     </div>
                 </div>
             </footer>

@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>강의 기록 &amp; 실습 아카이브 | 20213528 이종건</title>
+    <title>강의 내용 | 20213528 이종건</title>
+    <meta name="description" content="한림대학교 AI 스마트워크 주차별 강의 내용 정리 (공식 강의자료 및 9개 핵심 주제별 상세 학습 기록)">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
     <style>
@@ -21,14 +22,27 @@
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
                 <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
-                <span>LECTURE &amp; LAB ARCHIVE · 공식 강의자료 및 10개 주제별 실습 기록</span>
+                <span>COURSE CURRICULUM · 공식 강의자료 및 9개 주제별 강의 내용 정리</span>
             </div>
             <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-                강의 기록 &amp; 주차별 실습 아카이브
+                AI 스마트워크 강의 내용 정리
             </h1>
             <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                황현석 교수님의 'AI 스마트워크' 수업 공식 강의자료·주차별 요약서와, 한 학기 동안 학생이 직접 작성하고 디버깅한 프롬프트 템플릿, 도구별 실행 순서, 오류 극복 경험 및 생명과학 주전공 관점의 융합 인사이트를 체계적으로 정리했습니다.
+                황현석 교수님의 'AI 스마트워크' 수업 공식 강의자료와 주차별 강의요약 확장버전(43페이지)을 근거로, 한 학기 동안 학습한 핵심 이론, 도구별 특성, 프롬프트 작성 기법 및 데이터 분석 방법론을 9개 주제로 체계화하여 정리했습니다.
             </p>
+
+            <!-- Quick Navigation Pills (9 Topics) -->
+            <div class="mt-6 flex flex-wrap gap-2 text-xs font-medium">
+                <a href="#ai-genai" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">1. AI와 생성형 AI</a>
+                <a href="#prompt-engineering" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">2. 프롬프트 엔지니어링</a>
+                <a href="#ai-tools" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">3. 생성형 AI 도구</a>
+                <a href="#notebooklm" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">4. NotebookLM</a>
+                <a href="#report-generation" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">5. 보고서 작성</a>
+                <a href="#research-analysis" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">6. 자료 조사 및 분석</a>
+                <a href="#data-analysis" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">7. 데이터 분석</a>
+                <a href="#image-video" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">8. 이미지·영상 제작</a>
+                <a href="#bgm-generation" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">9. 배경음악 제작</a>
+            </div>
         </div>
     </header>
 
@@ -40,13 +54,13 @@
         <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 space-y-6">
             <div class="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-end">
                 <div>
-                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">OFFICIAL REPOSITORY</span>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">OFFICIAL COURSE MATERIALS</span>
                     <h2 class="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
-                        황현석 교수님 공식 강의자료 &amp; 주차별 요약서
+                        황현석 교수님 공식 강의자료 &amp; 주차별 요약집
                     </h2>
                 </div>
                 <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
-                    ※ 한림대학교 AI 스마트워크 과목 공식 교재 및 참조 문서
+                    ※ 한림대학교 AI 스마트워크 공식 교재 및 참조 문서
                 </span>
             </div>
 
@@ -55,15 +69,14 @@
                 <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="rounded bg-blue-100 text-blue-800 text-[11px] font-bold px-2 py-0.5 font-mono">PPTX</span>
-                        <span class="text-[11px] text-slate-400">황현석 교수님 강의교재</span>
+                        <span class="text-[11px] text-slate-400">황현석 교수님 종합 교재</span>
                     </div>
                     <h3 class="text-sm font-bold text-slate-900">AI 스마트워크 강의자료 (종합)</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
                         생성형 AI 패러다임, 프롬프트 엔지니어링 5대 원칙, 멀티모달 도구 활용, 업무 자동화 방법론을 집대성한 정규 수업 슬라이드입니다.
                     </p>
                     <a href="발표자료%20생성/AI_스마트워크_강의자료.pptx" download class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-600 pt-1">
-                        <span>강의자료 PPTX 다운로드</span>
-                        <span>↓</span>
+                        <span>강의자료 PPTX 다운로드 ↓</span>
                     </a>
                 </div>
 
@@ -71,11 +84,11 @@
                 <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="rounded bg-rose-100 text-rose-800 text-[11px] font-bold px-2 py-0.5 font-mono">PDF</span>
-                        <span class="text-[11px] text-slate-400">1~15주차 전체 요약</span>
+                        <span class="text-[11px] text-slate-400">1~15주차 전체 요약 (43p)</span>
                     </div>
                     <h3 class="text-sm font-bold text-slate-900">주차별 강의요약 (확장버전)</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        학기 전체 주차별 강의 핵심 개념, 실습 목표, 도구 연동 순서 및 평가 기준을 일목요연하게 총정리한 공식 요약집입니다.
+                        학기 전체 주차별 강의 핵심 개념, 실습 목표, 도구 연동 순서 및 평가 기준을 일목요연하게 총정리한 43페이지 공식 요약집입니다.
                     </p>
                     <a href="발표자료%20생성/주차별%20강의요약_확장버전.pdf" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-600 pt-1">
                         <span>강의요약집 PDF 열람 ↗</span>
@@ -93,8 +106,7 @@
                         개조식 텍스트 및 개요 프롬프트로부터 웹 기반 프레젠테이션과 카드뉴스를 신속하게 기획·도식화하는 Gamma AI 실습 가이드입니다.
                     </p>
                     <a href="발표자료%20생성/Gamma%20AI.pptx" download class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-600 pt-1">
-                        <span>Gamma AI PPTX 다운로드</span>
-                        <span>↓</span>
+                        <span>Gamma AI PPTX 다운로드 ↓</span>
                     </a>
                 </div>
 
@@ -117,7 +129,7 @@
                 <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="rounded bg-violet-100 text-violet-800 text-[11px] font-bold px-2 py-0.5 font-mono">PDF</span>
-                        <span class="text-[11px] text-slate-400">프롬프트 기본 원칙</span>
+                        <span class="text-[11px] text-slate-400">프롬프트 공식 가이드</span>
                     </div>
                     <h3 class="text-sm font-bold text-slate-900">생성형 AI Prompt 작성 가이드</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
@@ -146,320 +158,491 @@
         </section>
 
         <!-- ======================================================== -->
-        <!-- 2. SEARCH & FILTER CONTROLS                               -->
+        <!-- 2. 9 CORE LECTURE TOPICS (상세 학습 내용 정리)               -->
         <!-- ======================================================== -->
-        <section class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs">
-            <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-                <div class="flex flex-wrap gap-1.5 text-xs font-medium">
-                    <button type="button" data-note-filter="all" class="note-filter-btn rounded-lg bg-slate-900 px-3 py-1.5 text-white font-semibold shadow-xs">전체 (10)</button>
-                    <button type="button" data-note-filter="doc" class="note-filter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-slate-700 hover:bg-slate-200">문서·스킬 (2)</button>
-                    <button type="button" data-note-filter="data" class="note-filter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-slate-700 hover:bg-slate-200">코드·데이터 (2)</button>
-                    <button type="button" data-note-filter="media" class="note-filter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-slate-700 hover:bg-slate-200">이미지·영상·모션 (4)</button>
-                    <button type="button" data-note-filter="agent" class="note-filter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-slate-700 hover:bg-slate-200">GEMS·웹배포 (2)</button>
-                </div>
-                <div class="relative w-full md:w-72">
-                    <input id="note-search" type="search" placeholder="키워드 검색 (예: Grill-me, Newsvendor, SVG)..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none transition">
-                </div>
-            </div>
-        </section>
+        <section class="space-y-8">
 
-        <!-- ======================================================== -->
-        <!-- 3. STUDENT'S 10 DETAILED LAB NOTES (8-Step Framework)     -->
-        <!-- ======================================================== -->
-        <section id="notes-container" class="space-y-6">
-
-            <!-- Note 1: 발표자료 생성 & Claude Skill -->
-            <article id="note-skill" data-cat="doc" class="note-card rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
+            <!-- 1. AI와 생성형 AI -->
+            <article id="ai-genai" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded-md bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-bold text-blue-800">문서·스킬</span>
-                        <h2 class="text-lg font-bold text-slate-900">Claude Custom Skill 기반 XML 발표자료(PPTX) 자동 생성</h2>
+                    <div class="flex items-center gap-2.5">
+                        <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 01</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">1. 인공지능의 발전과 생성형 AI의 이해</h2>
                     </div>
-                    <span class="font-mono text-xs text-slate-400">LAB NOTE #01 · 원본: 발표자료 생성.docx</span>
+                    <span class="text-xs text-slate-400">교재: AI 스마트워크 강의자료 Ch.01</span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">1. 실습 목적 &amp; 도구</strong>
-                        <p>• <strong>목적:</strong> 이미지 캡처 대신 수정 가능한 native 도형과 텍스트 박스로 구성된 고품질 파워포인트 슬라이드를 원클릭으로 자동 생성하는 커스텀 스킬 파이프라인 구축.</p>
-                        <p>• <strong>도구/자료:</strong> Claude 3.5 Sonnet, <code class="font-mono text-blue-700">hallym-edu-pptx</code> (커스텀 스킬 ZIP), MS Office Open XML 스펙.</p>
-                        
-                        <strong class="text-slate-900 block text-xs font-bold pt-2">2. 실제 작업 과정 &amp; 핵심 프롬프트</strong>
-                        <p>• <code class="font-mono">SKILL.md</code>에 디자인 원칙(16:9 와이드, 4열 카드 그리드, 제목-본문 계층 구조)을 주입하고 XML 구조 템플릿을 ZIP으로 패키징.</p>
-                        <p>• "본문의 도식화는 절대로 AI가 그린 래스터 이미지를 넣지 말고, 파워포인트 내장 Shape 및 편집 가능한 SVG 벡터로만 조립할 것" 제약 부여.</p>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs text-slate-700 leading-relaxed">
+                    <!-- 상세 개념 요약 -->
+                    <div class="md:col-span-7 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm">주요 학습 내용</h3>
+                        <p>
+                            • <strong>인공지능의 발전 흐름:</strong> 인공지능(AI)은 규칙 기반 시스템(Expert System)에서 시작하여, 데이터로부터 패턴을 학습하는 머신러닝(ML), 인공신경망 기반의 딥러닝(DL)을 거쳐 2022년 이후 Transformer 아키텍처 기반의 <strong>생성형 AI(Generative AI)</strong>로 패러다임이 전환되었습니다.
+                        </p>
+                        <p>
+                            • <strong>전통적 AI vs 생성형 AI:</strong>
+                            <br>- <em>전통적 AI (Discriminative AI):</em> 주어진 입력 데이터를 기정의된 범주로 분류하거나 수치를 예측 (예: 스팸 메일 필터링, 신용카드 이상 거래 탐지, 넷플릭스 추천 알고리즘).
+                            <br>- <em>생성형 AI (Generative AI):</em> 대규모 데이터의 확률 분포를 학습하여 새로운 텍스트, 이미지, 코드, 오디오, 비디오를 독창적으로 합성 및 창작.
+                        </p>
+                        <p>
+                            • <strong>비즈니스 활용 및 기업 도입 시 고려사항:</strong>
+                            고객 응대 자동화, 문서 요약, 마케팅 문구 작성 등 실무 생산성을 획기적으로 개선할 수 있으나, <strong>학습 데이터의 편향(Bias)</strong>, <strong>저작권(Copyright) 및 라이선스 침해</strong>, 사실과 다른 내용을 그럴듯하게 지어내는 <strong>환각 현상(Hallucination)</strong>, 사내 기밀 유출 리스크를 관리하는 AI 거버넌스가 필수적입니다.
+                        </p>
                     </div>
 
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">3. 실제 결과물 &amp; 디버깅 과정</strong>
-                        <p>• <strong>결과:</strong> <code class="font-mono">폐_미생물군집의_유지와_질환.pptx</code> 및 중간고사 발표 슬라이드 XML 완벽 렌더링 성공.</p>
-                        <p>• <strong>문제 해결:</strong> 초기 XML 생성 시 한글 인코딩 깨짐 및 슬라이드 번호 중복 에러 발생 $\rightarrow$ XML Declaration UTF-8 고정 및 관계 정의 파일(<code class="font-mono">.rels</code>) 자동 번호 부여 스크립트로 해결.</p>
+                    <!-- 수업 자료 및 실습 연계 -->
+                    <div class="md:col-span-5 space-y-3 rounded-2xl bg-slate-50/70 p-5 border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm">수업 자료</h3>
+                        <div class="space-y-1.5">
+                            <a href="발표자료%20생성/AI_스마트워크_강의자료.pptx" download class="block text-blue-700 hover:underline">
+                                📄 AI 스마트워크 강의자료 (PPTX) ↓
+                            </a>
+                            <a href="발표자료%20생성/주차별%20강의요약_확장버전.pdf" target="_blank" class="block text-blue-700 hover:underline">
+                                📖 주차별 강의요약 확장버전 (PDF p.1-4) ↗
+                            </a>
+                        </div>
 
-                        <strong class="text-slate-900 block text-xs font-bold pt-2">4. 배운 점 &amp; 원본 다운로드</strong>
-                        <p>• <strong>인사이트:</strong> 생명과학 논문 세미나 시 서식 편집에 쏟던 시간을 줄이고 학술 연구 내용 검증에 집중할 수 있음.</p>
+                        <h3 class="font-bold text-slate-900 text-sm pt-2">관련 실습 연계</h3>
+                        <p class="text-slate-600">
+                            생성형 AI의 원리와 한계 인식은 전체 실습의 이론적 기초가 되었으며, 환각 방지 프롬프트 설계 실습으로 이어졌습니다.
+                        </p>
+                        <div class="pt-1">
+                            <a href="reports.html" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>보고서·발표자료 실습 보기</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. 프롬프트 엔지니어링 -->
+            <article id="prompt-engineering" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 02</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">2. 효과적인 프롬프트 작성 원칙과 고급 기법</h2>
+                    </div>
+                    <span class="text-xs text-slate-400">교재: Prompt작성가이드.pdf</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs text-slate-700 leading-relaxed">
+                    <div class="md:col-span-7 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm">주요 학습 내용</h3>
+                        <p>
+                            • <strong>프롬프트 엔지니어링 정의:</strong> 대규모 언어 모델(LLM)이 사용자의 의도를 가장 정확하게 이해하고 고품질의 산출물을 내놓도록 입력 지시문(Prompt)을 체계적으로 구조화하는 기술입니다.
+                        </p>
+                        <p>
+                            • <strong>4대 핵심 작성 원칙:</strong>
+                            <br>1) <em>명확성(Clarity):</em> 모호한 단어를 배제하고 측정 가능한 명확한 행동 동사 사용.
+                            <br>2) <em>역할 부여(Role):</em> "10년 차 물류 공급망 분석가로서"와 같이 전문적 페르소나 설정.
+                            <br>3) <em>맥락 제공(Context):</em> 보고서의 목적, 독자층, 사내 상황 등 배경 정보 제공.
+                            <br>4) <em>형식 지정(Format):</em> "마크다운 표 형태", "3문장 요약 후 개조식 세부항목" 등 결과 구조 명시.
+                        </p>
+                        <p>
+                            • <strong>고급 프롬프트 기법:</strong>
+                            <br>- <em>Few-shot Prompting:</em> 예시 없이 요청(Zero-shot)하는 대신 2~3개의 모범 입출력 쌍을 제공하여 일관된 톤앤매너와 구조를 유도.
+                            <br>- <em>Chain-of-Thought (CoT):</em> "단계별로 차근차근 생각해 봅시다"를 지시하여 복잡한 계산이나 비즈니스 의사결정의 중간 추론 과정을 명시적으로 전개.
+                            <br>- <em>네거티브 제약(Negative Constraints):</em> "출처가 없는 통계는 언급하지 말 것", "전문 용어 남발 금지" 등 피해야 할 요소를 명시.
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-5 space-y-3 rounded-2xl bg-slate-50/70 p-5 border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm">수업 자료</h3>
+                        <div class="space-y-1.5">
+                            <a href="Prompt작성가이드.pdf" target="_blank" class="block text-blue-700 hover:underline">
+                                📄 생성형 AI Prompt 작성 가이드 (PDF) ↗
+                            </a>
+                            <a href="발표자료%20생성/AI_스마트워크_강의자료.pptx" download class="block text-blue-700 hover:underline">
+                                📊 프롬프트 5대 원칙 슬라이드 (PPTX) ↓
+                            </a>
+                        </div>
+
+                        <h3 class="font-bold text-slate-900 text-sm pt-2">관련 실습 연계</h3>
+                        <p class="text-slate-600">
+                            프롬프트 기법을 실제 비즈니스 문서 작성과 이미지 연속성 제어에 적용했습니다.
+                        </p>
                         <div class="pt-1 flex flex-wrap gap-2">
-                            <a href="발표자료%20생성/my_pptx_skill.zip" download class="rounded bg-white border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">my_pptx_skill.zip ↓</a>
-                            <a href="발표자료%20생성/발표자료생성_Prompt.txt" target="_blank" class="rounded bg-white border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">프롬프트 TXT ↗</a>
-                            <a href="발표자료%20생성/폐_미생물군집의_유지와_질환.pptx" download class="rounded bg-white border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">실습결과 PPTX ↓</a>
+                            <a href="reports.html" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>인사관리 보고서 프롬프트 →</span>
+                            </a>
+                            <a href="video.html" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>이미지 연속성 프롬프트 →</span>
+                            </a>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <!-- Note 2: 보고서 작성 AI -->
-            <article data-cat="doc" class="note-card rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
+            <!-- 3. 생성형 AI 도구 -->
+            <article id="ai-tools" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded-md bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-bold text-blue-800">문서·스킬</span>
-                        <h2 class="text-lg font-bold text-slate-900">고신뢰 보고서 작성 프로토콜과 환각(Hallucination) 방지</h2>
+                    <div class="flex items-center gap-2.5">
+                        <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 03</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">3. 주요 생성형 AI 도구의 특성과 모달리티별 비교</h2>
                     </div>
-                    <span class="font-mono text-xs text-slate-400">LAB NOTE #02 · 원본: 보고서 작성 AI.docx</span>
+                    <span class="text-xs text-slate-400">교재: 주차별 강의요약 확장버전 p.5-12</span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">1. 실습 목적 &amp; 도구</strong>
-                        <p>• <strong>목적:</strong> 생성형 AI가 문서 작성 시 임의로 사실을 지어내는 환각을 원천 차단하고, 1-Page 요약 $\rightarrow$ 5-Page 심층 전개로 이어지는 경영 보고서 작성 파이프라인 수립.</p>
-                        <p>• <strong>도구/자료:</strong> Claude 3.5 Sonnet, <code class="font-mono">hallym-edu-hwpx</code>, 한국 SDG 이행보고서 2025 PDF.</p>
-
-                        <strong class="text-slate-900 block text-xs font-bold pt-2">2. 핵심 환각 방지 3대 규칙</strong>
-                        <p>1) <em>출처 직접 인용 의무화:</em> 모든 주장 뒤에 원문 페이지와 수치 출처(<code class="font-mono">[출처: p.24]</code>) 표기 강제.</p>
-                        <p>2) <em>추정 금지 선언:</em> 원문에 명시되지 않은 데이터는 "원문 정보 없음"으로 명시하도록 시스템 지침 고정.</p>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs text-slate-700 leading-relaxed">
+                    <div class="md:col-span-7 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm">주요 학습 내용</h3>
+                        <p>
+                            • <strong>텍스트 생성 도구 (Text-to-Text):</strong>
+                            <br>- <em>ChatGPT (OpenAI):</em> 강력한 범용성, 고급 데이터 분석(코드 인터프리터), 커스텀 GPTs 지원.
+                            <br>- <em>Claude (Anthropic):</em> 대용량 컨텍스트 윈도우, 긴 글 요약과 섬세한 문맥 이해, Artifacts 및 프로젝트 커스텀 스킬 지원.
+                            <br>- <em>Gemini (Google):</em> 구글 워크스페이스(Docs, Drive) 연동, 실시간 웹 검색 기반 최신 정보 처리.
+                            <br>- <em>Perplexity:</em> 웹 검색 결과에 명확한 출처 번호와 각주를 제공하는 연구 특화 검색 AI.
+                        </p>
+                        <p>
+                            • <strong>멀티모달 도구 (Image, Audio, Video):</strong>
+                            <br>- <em>이미지:</em> Midjourney(예술적 질감), DALL-E 3(자연어 프롬프트 준수), Stable Diffusion(오픈소스 로컬 제어).
+                            <br>- <em>음악/오디오:</em> Suno &amp; Udio(장르/악기 프롬프트 기반 보컬 및 연주곡 작곡), Web Audio API(브라우저 실시간 합성).
+                            <br>- <em>비디오:</em> Runway Gen-2/Gen-3, Luma Dream Machine, HeyGen(AI 아바타 기반 발표 영상).
+                        </p>
+                        <p>
+                            • <strong>도구 선택 기준:</strong> 업무 목적(신속한 초안 작성, 엄밀한 학술 분석, 시각 자료 제작)에 따라 최적의 도구를 조합하는 멀티 툴 파이프라인의 중요성을 학습했습니다.
+                        </p>
                     </div>
 
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">3. 실제 제작 결과물 &amp; 문제점 해결</strong>
-                        <p>• <strong>결과:</strong> <code class="font-mono">2026 글로벌 기업 인사관리 심층 분석 보고서.docx</code> 및 <code class="font-mono">신선식품_재고발주_분석보고서.hwpx</code> 완성.</p>
-                        <p>• <strong>HWPX 한글 태그 구조 해결:</strong> 공공 한글 파일(<code class="font-mono">.hwpx</code>)은 XML 네임스페이스와 표 셀(<code class="font-mono">&lt;hp:tc&gt;</code>) 너비 계산이 엄격하여 깨지기 쉬움 $\rightarrow$ <code class="font-mono">hallym-edu-hwpx</code> 스킬의 단위 환산 공식을 적용해 완벽 호환 달성.</p>
+                    <div class="md:col-span-5 space-y-3 rounded-2xl bg-slate-50/70 p-5 border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm">수업 자료</h3>
+                        <div class="space-y-1.5">
+                            <a href="발표자료%20생성/AI_스마트워크_강의자료.pptx" download class="block text-blue-700 hover:underline">
+                                📄 멀티모달 도구 비교 강의자료 (PPTX) ↓
+                            </a>
+                            <a href="발표자료%20생성/주차별%20강의요약_확장버전.pdf" target="_blank" class="block text-blue-700 hover:underline">
+                                📖 주차별 강의요약 확장버전 (PDF) ↗
+                            </a>
+                        </div>
 
-                        <strong class="text-slate-900 block text-xs font-bold pt-2">4. 원본 파일 다운로드</strong>
+                        <h3 class="font-bold text-slate-900 text-sm pt-2">관련 실습 연계</h3>
+                        <p class="text-slate-600">
+                            수업 중 배운 도구들을 실제 과제별로 분담하여 적용했습니다:
+                        </p>
                         <div class="pt-1 flex flex-wrap gap-2">
-                            <a href="강의%20내용/2026%20글로벌%20기업%20인사관리%20심층%20분석%20보고서%20(1).docx" download class="rounded bg-white border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">글로벌HR보고서 DOCX ↓</a>
-                            <a href="보고서%20생성/신선식품_재고발주_분석보고서.hwpx" download class="rounded bg-white border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">재고발주보고서 HWPX ↓</a>
+                            <a href="agent.html" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>Google GEMS 실습 →</span>
+                            </a>
+                            <a href="video.html" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>이미지·영상 실습 →</span>
+                            </a>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <!-- Note 3: 코드 작성 AI -->
-            <article id="note-code" data-cat="data" class="note-card rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
+            <!-- 4. NotebookLM -->
+            <article id="notebooklm" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded-md bg-slate-100 border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-800">코드·데이터</span>
-                        <h2 class="text-lg font-bold text-slate-900">Python 데이터 분석 루프 및 Antigravity IDE 디버깅</h2>
+                    <div class="flex items-center gap-2.5">
+                        <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 04</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">4. Google NotebookLM: 소스 기반 AI 연구조교와 환각 방지</h2>
                     </div>
-                    <span class="font-mono text-xs text-slate-400">LAB NOTE #03 · 원본: 코드 작성 AI.docx</span>
+                    <span class="text-xs text-slate-400">교재: Notebook LM AI_스마트_워크.pdf</span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">1. 실습 목적 &amp; 도구</strong>
-                        <p>• <strong>목적:</strong> AI에게 무작정 코드를 요청하는 오류를 방지하고, 샘플 10행 + 변수 정의서 제공 $\rightarrow$ 분석 스크립트 실행 $\rightarrow$ 오차 피드백 디버깅 루프 확립.</p>
-                        <p>• <strong>도구/자료:</strong> Google Antigravity IDE, Python 3.11+, Scikit-learn, <code class="font-mono">unified_statistics_data.csv</code>.</p>
-
-                        <strong class="text-slate-900 block text-xs font-bold pt-2">2. 분석 파이프라인</strong>
-                        <p>• 전체 빅데이터를 넘기지 않고 상위 10개 행 샘플과 변수 타입 정의서를 넘겨 결측치 처리 및 최적 회귀 모델 추천을 유도.</p>
-                        <p>• 실행 결과를 <code class="font-mono">result.txt</code>에 1차 수치화한 뒤 인간 연구자가 검토하고 최종 보고서에 통합.</p>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs text-slate-700 leading-relaxed">
+                    <div class="md:col-span-7 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm">주요 학습 내용</h3>
+                        <p>
+                            • <strong>Grounded in Sources (소스 기반 추론):</strong> 일반 LLM이 인터넷 전체에서 학습한 방대한 가중치를 바탕으로 확률적 단어를 생성하는 반면, NotebookLM은 사용자가 명시적으로 업로드한 원본 문서(PDF, Google Docs, 웹 URL)에만 기반하여 응답을 도출합니다.
+                        </p>
+                        <p>
+                            • <strong>인라인 각주와 즉각적인 교차 검증:</strong> 생성된 모든 문장 뒤에 소스 인용 번호가 부착되며, 클릭 시 해당 소스 파일의 정확한 페이지와 문단을 하이라이트하여 보여주므로 연구자가 환각 여부를 실시간으로 판별할 수 있습니다.
+                        </p>
+                        <p>
+                            • <strong>다중 소스 통합 분석:</strong> 여러 편의 학술 논문이나 상이한 기업 보고서를 동시에 업로드하여 문서 간 공통점, 차이점, 상충되는 데이터를 비교표 형태로 구조화할 수 있습니다.
+                        </p>
+                        <p>
+                            • <strong>오디오 오버뷰(Audio Overview):</strong> 등록된 문서 내용을 딥다이브하여 두 명의 AI 호스트가 핵심 내용을 영어 대화 형식으로 풀어내는 팟캐스트 오디오 자동 생성 기능의 원리를 학습했습니다.
+                        </p>
                     </div>
 
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">3. 결과물 &amp; 융합 인사이트</strong>
-                        <p>• <strong>결과:</strong> <code class="font-mono">salary_gradient_boosting.py</code> 스크립트 및 5페이지 경영진용 분석 보고서 도출.</p>
-                        <p>• <strong>생명과학 융합 인사이트:</strong> 분자유전학 단백질체학(Proteomics) 분석 시에도 수천 개 유전자 발현량 테이블을 다루므로, 상위 10행 스키마 + 반복 디버깅 루프가 동일하게 강력한 분석 도구가 됨.</p>
+                    <div class="md:col-span-5 space-y-3 rounded-2xl bg-slate-50/70 p-5 border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm">수업 자료</h3>
+                        <div class="space-y-1.5">
+                            <a href="발표자료%20생성/Notebook%20LM%20AI_스마트_워크.pdf" target="_blank" class="block text-blue-700 hover:underline">
+                                📄 Google NotebookLM AI 스마트워크 (PDF) ↗
+                            </a>
+                        </div>
 
-                        <strong class="text-slate-900 block text-xs font-bold pt-2">4. 원본 파일 다운로드</strong>
+                        <h3 class="font-bold text-slate-900 text-sm pt-2">관련 실습 연계</h3>
+                        <p class="text-slate-600">
+                            NotebookLM의 소스 기반 각주 검증 방식을 차용하여, 글로벌 인사관리 보고서 집필 시 원문 페이지와 출처를 명시하는 작성 규칙을 수립했습니다.
+                        </p>
+                        <div class="pt-1">
+                            <a href="reports.html" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>인사관리 보고서 출처 인용 체계 보기 →</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. 보고서 작성 -->
+            <article id="report-generation" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 05</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">5. 생성형 AI를 활용한 비즈니스 보고서 및 발표자료 제작</h2>
+                    </div>
+                    <span class="text-xs text-slate-400">교재: 보고서 작성 AI.docx, 발표자료 생성.docx</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs text-slate-700 leading-relaxed">
+                    <div class="md:col-span-7 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm">주요 학습 내용</h3>
+                        <p>
+                            • <strong>비즈니스 보고서 7대 구성요소:</strong>
+                            <br>1) 표지 및 제목, 2) 요약문(Executive Summary), 3) 연구 배경 및 목적, 4) 본문 분석(현황 및 원인 분석), 5) 핵심 발견사항, 6) 시사점 및 전략적 제언, 7) 참고문헌 및 부록.
+                        </p>
+                        <p>
+                            • <strong>LLM 협업 4단계 문서화 프로세스:</strong>
+                            <br>1단계 [구조화]: ChatGPT/Claude와 브레인스토밍하여 목차 및 챕터별 핵심 메시지 확정.
+                            <br>2단계 [자료 검증]: 공공데이터, 신뢰성 있는 통계 보고서로부터 원천 팩트 수집.
+                            <br>3단계 [본문 전개]: 환각 방지 프롬프트를 통해 1페이지 요약에서 5~10페이지 상세 보고서로 점진적 확장.
+                            <br>4단계 [서식 자동화]: Claude 커스텀 스킬(`hallym-edu-pptx`, `hallym-edu-hwpx`)을 활용하여 XML 표준 기반의 편집 가능한 슬라이드와 보고서 파일로 변환.
+                        </p>
+                        <p>
+                            • <strong>주의사항:</strong> AI가 작성한 문장은 반드시 인간 연구자의 팩트체크와 논리적 일관성 검토를 거쳐야 최종 문서로 승인될 수 있음을 실습을 통해 확인했습니다.
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-5 space-y-3 rounded-2xl bg-slate-50/70 p-5 border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm">수업 자료</h3>
+                        <div class="space-y-1.5">
+                            <a href="발표자료%20생성/Gamma%20AI.pptx" download class="block text-blue-700 hover:underline">
+                                📊 Gamma AI 발표자료 생성 (PPTX) ↓
+                            </a>
+                            <a href="발표자료%20생성/AI_스마트워크_강의자료.pptx" download class="block text-blue-700 hover:underline">
+                                📄 문서 작성 원칙 강의자료 (PPTX) ↓
+                            </a>
+                        </div>
+
+                        <h3 class="font-bold text-slate-900 text-sm pt-2">관련 실습 결과물</h3>
+                        <p class="text-slate-600">
+                            이 방법론으로 작성한 18,193자 분량의 실제 보고서와 슬라이드입니다:
+                        </p>
+                        <div class="pt-1">
+                            <a href="reports.html" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>2026 글로벌 기업 인사관리 보고서 열람 →</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. 자료 조사 및 분석 -->
+            <article id="research-analysis" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 06</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">6. 심층 리서치 프로세스와 대화형 역질문(Grill-me) 프롬프트</h2>
+                    </div>
+                    <span class="text-xs text-slate-400">교재: Google GEMS.docx, 주차별 강의요약 확장버전 p.18-24</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs text-slate-700 leading-relaxed">
+                    <div class="md:col-span-7 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm">주요 학습 내용</h3>
+                        <p>
+                            • <strong>1회성 질문의 한계와 심층 리서치 워크플로우:</strong> 단일 프롬프트에 의존하면 표면적인 답변에 그치기 쉽습니다. 따라서 목표 수립(Goal) → 하위 리서치 질문 분해(Planning) → 웹 및 사내 문서 검색(Execution) → 답변 종합 및 자기 검증(Reflection)의 단계적 사이클이 요구됩니다.
+                        </p>
+                        <p>
+                            • <strong>게이트키핑을 위한 역질문(Grill-me) 기법:</strong> 사용자가 방대한 PDF 문서를 업로드했을 때, AI가 임의로 카드뉴스나 보고서를 출력하는 것을 방지합니다. AI가 먼저 핵심 포인트 5~10개를 브리핑한 후 <em>"1. 주 독자층은 누구인가? 2. 원하는 장수와 톤앤매너는? 3. 가장 강조할 핵심 수치는?"</em>을 사용자에게 역질문하여 최종 합의를 거치는 대화형 프롬프트 아키텍처를 설계했습니다.
+                        </p>
+                        <p>
+                            • <strong>엄격한 페이지 질의 규칙:</strong> PDF 문서의 질의 시 환각을 차단하기 위해 사용자가 지정한 페이지 범위를 벗어난 내용은 일절 생성하지 않도록 시스템 지침을 고정하는 원리를 체득했습니다.
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-5 space-y-3 rounded-2xl bg-slate-50/70 p-5 border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm">수업 자료</h3>
+                        <div class="space-y-1.5">
+                            <a href="강의%20내용/Google%20GEMS.docx" download class="block text-blue-700 hover:underline">
+                                📄 Google GEMS 지침 원본 문서 (DOCX) ↓
+                            </a>
+                        </div>
+
+                        <h3 class="font-bold text-slate-900 text-sm pt-2">관련 실습 결과물</h3>
+                        <p class="text-slate-600">
+                            Grill-me 역질문 규칙을 주입하여 제작한 신입생 가이드 7장 카드뉴스 실습입니다:
+                        </p>
+                        <div class="pt-1">
+                            <a href="agent.html" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>Google GEMS 실습 페이지 보기 →</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7. 데이터 분석 -->
+            <article id="data-analysis" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 07</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">7. GenAI 비즈니스 데이터 분석, 엑셀 시각화 및 머신러닝 연계</h2>
+                    </div>
+                    <span class="text-xs text-slate-400">교재: GenAI를 활용한 데이터 분석.pdf, 코드 작성 AI.docx</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs text-slate-700 leading-relaxed">
+                    <div class="md:col-span-7 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm">주요 학습 내용</h3>
+                        <p>
+                            • <strong>데이터 분석의 단계:</strong> 데이터 수집 → 결측치/이상치 정제 → 탐색적 데이터 분석(EDA) → 피처 엔지니어링(요일, 계절, 유통기한 등) → 머신러닝 예측 모델링 → 오차 분석 및 비즈니스 의사결정.
+                        </p>
+                        <p>
+                            • <strong>10행 샘플 디버깅 루프 (Sample-Driven Loop):</strong> 빅데이터 전체를 AI 대화창에 복사하는 실수를 피하고, 상위 10행의 데이터 구조와 변수 정의서를 제공하여 데이터 정제 및 회귀 모델 추천 코드를 작성하게 한 후, 로컬 파이썬 환경에서 실행하여 오류를 피드백하는 디버깅 루프를 수립했습니다.
+                        </p>
+                        <p>
+                            • <strong>엑셀 이중축 콤보차트 (Dual-Axis Combo Chart):</strong> 매출액(수백~수천억 원)과 영업이익률(7~15%)처럼 수치 단위 차이(Scale Gap)가 극심한 데이터를 단일 차트로 그리면 이익률 선이 바닥에 붙어 추세를 볼 수 없는 문제를 해결하기 위해, 좌측 주축에 세로 막대(매출액), 우측 보조축에 꺾은선(이익률)을 배치하는 시각화 원칙을 학습했습니다.
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-5 space-y-3 rounded-2xl bg-slate-50/70 p-5 border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm">수업 자료</h3>
+                        <div class="space-y-1.5">
+                            <a href="코드%20AI/GenAI를%20활용한%20데이터%20분석.pdf" target="_blank" class="block text-blue-700 hover:underline">
+                                📄 GenAI를 활용한 데이터 분석 교재 (PDF) ↗
+                            </a>
+                            <a href="강의%20내용/코드%20작성%20AI.docx" download class="block text-blue-700 hover:underline">
+                                📝 파이썬 분석 루프 정리 문서 (DOCX) ↓
+                            </a>
+                            <a href="강의%20내용/Claude%20엑셀%20시각화%20프롬프트.docx" download class="block text-blue-700 hover:underline">
+                                📊 엑셀 콤보차트 프롬프트 (DOCX) ↓
+                            </a>
+                        </div>
+
+                        <h3 class="font-bold text-slate-900 text-sm pt-2">관련 실습 및 기말 과제</h3>
+                        <p class="text-slate-600">
+                            엑셀 시각화 실습 및 기말 과제(30개 SKU 10,860건 HistGradientBoosting 머신러닝)에 직접 적용되었습니다:
+                        </p>
                         <div class="pt-1 flex flex-wrap gap-2">
-                            <a href="코드%20AI/기계학습/salary_gradient_boosting.py" target="_blank" class="rounded bg-white border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">salary_gradient_boosting.py ↗</a>
-                            <a href="코드%20AI/unified_statistics_data.csv" download class="rounded bg-white border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">통계데이터 CSV ↓</a>
+                            <a href="reports.html#excel-section" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>엑셀 콤보차트 실습 →</span>
+                            </a>
+                            <a href="data.html#analysis" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>P4 데이터 분석 결과 →</span>
+                            </a>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <!-- Note 4: Claude 엑셀 시각화 -->
-            <article data-cat="data" class="note-card rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
+            <!-- 8. 이미지·영상 제작 -->
+            <article id="image-video" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded-md bg-slate-100 border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-800">코드·데이터</span>
-                        <h2 class="text-lg font-bold text-slate-900">단위 격차 극복을 위한 엑셀 이중축(Combo-Chart) 자동화</h2>
+                    <div class="flex items-center gap-2.5">
+                        <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 08</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">8. 비주얼 콘텐츠 기획과 이미지 일관성(Continuity) 통제</h2>
                     </div>
-                    <span class="font-mono text-xs text-slate-400">LAB NOTE #04 · 원본: Claude 엑셀 시각화 프롬프트.docx</span>
+                    <span class="text-xs text-slate-400">교재: 인물 생성 프롬프트.docx, 20초_연속_이미지_생성_프롬프트.docx</span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">1. 문제 정의 &amp; 원본 데이터</strong>
-                        <p>• <code class="font-mono">기업실적.csv</code>에서 매출액(640~2,100억 원)과 영업이익률(7.4~15.2%) 간 단위 격차(Scale Gap)가 커서 단일 축 차트로는 영업이익률 선이 바닥에 붙어 추세 파악이 불가능함.</p>
-                        <strong class="text-slate-900 block text-xs font-bold pt-2">2. 해결책: 이중축 콤보 차트</strong>
-                        <p>• 주축(좌측): 매출액 세로 막대형 차트 / 보조축(우측): 영업이익률 꺾은선형 차트로 결합 설계하여 시각적 직관성 확보.</p>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs text-slate-700 leading-relaxed">
+                    <div class="md:col-span-7 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm">주요 학습 내용</h3>
+                        <p>
+                            • <strong>카드뉴스 제작의 시각적 원칙:</strong>
+                            한 카드에 하나의 메시지만 담는 단순성, 시선의 흐름(좌상단에서 우하단)을 유도하는 시각적 위계(Visual Hierarchy), 여백 확보 및 텍스트와 배경의 명도 대비 확보.
+                        </p>
+                        <p>
+                            • <strong>인물 캐릭터 시트와 4방향 앵글 일관성:</strong>
+                            AI 이미지 생성에서 매 컷마다 인물의 얼굴과 의상이 달라지는 문제를 방지하기 위해, 동일 캔버스에 정면(Front), 측면(Side), 후면(Back), 클로즈업(Close-up)의 캐릭터 시트를 먼저 생성하여 신체 비례와 Seed를 고정하는 기법을 실습했습니다.
+                        </p>
+                        <p>
+                            • <strong>20초 연속성 통제 (Absolute Continuity Lock):</strong>
+                            00초부터 20초까지 9단계 키프레임을 생성할 때, 여성 인물이 <strong>왼손에 쥔 스타벅스 테이크아웃 종이컵(초록색 사이렌 로고)</strong>이 문을 열고 엘리베이터를 타는 동안 사라지거나 오른손으로 바뀌지 않도록 이전 프레임 참조와 음수 프롬프트를 결합하여 통제했습니다.
+                        </p>
+                        <p>
+                            • <strong>30초 인터랙티브 HTML5 모션 플레이어:</strong>
+                            외부 무거운 동영상 엔진 없이 순수 HTML5 SVG 벡터와 자바스크립트 애니메이션 루프로 30초 모션 그래픽을 구동하는 기술을 구현했습니다.
+                        </p>
                     </div>
 
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">3. 결과물 &amp; 다운로드</strong>
-                        <p>• Claude 파이썬 스크립트를 통해 openpyxl/xlsxwriter로 이중축 콤보 차트가 삽입된 스프레드시트를 완전 자동 생성.</p>
-                        <div class="pt-2 flex flex-wrap gap-2">
-                            <a href="Claude%20엑셀/기업실적_콤보차트.xlsx" download class="rounded bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">기업실적_콤보차트.xlsx ↓</a>
-                            <a href="Claude%20엑셀/기업실적.csv" download class="rounded bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">기업실적 원본 CSV ↓</a>
+                    <div class="md:col-span-5 space-y-3 rounded-2xl bg-slate-50/70 p-5 border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm">수업 자료</h3>
+                        <div class="space-y-1.5">
+                            <a href="강의%20내용/인물%20생성%20프롬프트.docx" download class="block text-blue-700 hover:underline">
+                                📄 인물 캐릭터 시트 프롬프트 (DOCX) ↓
+                            </a>
+                            <a href="강의%20내용/20초_연속_이미지_생성_프롬프트_최종본_스타벅스컵.docx" download class="block text-blue-700 hover:underline">
+                                📄 20초 스타벅스컵 연속성 프롬프트 (DOCX) ↓
+                            </a>
+                            <a href="강의%20내용/Claude%20Motion.docx" download class="block text-blue-700 hover:underline">
+                                📝 HTML5 모션 플레이어 기획서 (DOCX) ↓
+                            </a>
+                        </div>
+
+                        <h3 class="font-bold text-slate-900 text-sm pt-2">관련 실습 결과물</h3>
+                        <p class="text-slate-600">
+                            캐릭터 시트 갤러리, 20초 키프레임 및 생명과학과 30초 모션 플레이어:
+                        </p>
+                        <div class="pt-1 flex flex-wrap gap-2">
+                            <a href="video.html" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>이미지·영상 실습 페이지 열기 →</span>
+                            </a>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <!-- Note 5: 인물 생성 프롬프트 -->
-            <article data-cat="media" class="note-card rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
+            <!-- 9. 배경음악 제작 -->
+            <article id="bgm-generation" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-800">이미지·영상</span>
-                        <h2 class="text-lg font-bold text-slate-900">캐릭터 시트 및 4방향 앵글 일관성(Consistency) 유지 기법</h2>
+                    <div class="flex items-center gap-2.5">
+                        <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 09</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">9. 비즈니스 미디어에서의 배경음악(BGM)과 웹 오디오 합성</h2>
                     </div>
-                    <span class="font-mono text-xs text-slate-400">LAB NOTE #05 · 원본: 인물 생성 프롬프트.docx</span>
+                    <span class="text-xs text-slate-400">교재: 주차별 강의요약 확장버전 p.30-34</span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">1. 핵심 기술 과제</strong>
-                        <p>• 생성형 이미지 모델에서 프롬프트를 바꿀 때마다 인물의 얼굴과 의상이 달라지는 치명적 문제를 해결하기 위해, 단일 캔버스 내 <strong>4방향(Front, Side, Back, Close-up) 캐릭터 시트</strong>를 선행 생성하여 고유 Seed 및 신체 비례를 확립.</p>
-                        <strong class="text-slate-900 block text-xs font-bold pt-2">2. 프롬프트 토큰 통제</strong>
-                        <p>• 의상 색상(Navy suit), 헤어스타일(Dark brown low bun), 액세서리(ID card lanyard)를 절대 불변 고정 토큰으로 지정.</p>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs text-slate-700 leading-relaxed">
+                    <div class="md:col-span-7 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm">주요 학습 내용</h3>
+                        <p>
+                            • <strong>비즈니스 미디어에서 배경음악의 역할:</strong>
+                            단순한 배경 소음이 아니라, 청중의 주의를 집중시키고 발표 슬라이드나 홍보 영상의 전달력을 극대화하며 브랜드의 신뢰도와 톤앤매너를 형성하는 심리적 장치입니다.
+                        </p>
+                        <p>
+                            • <strong>음악 생성 AI 프롬프트 구성 4대 요소:</strong>
+                            <br>1) <em>장르(Genre):</em> Corporate, Lo-Fi, Ambient, Cinematic 등.
+                            <br>2) <em>악기(Instrumentation):</em> Acoustic Piano, Warm Synth Pad, Soft Percussion 등.
+                            <br>3) <em>템포 및 리듬(Tempo &amp; BPM):</em> 70~85 BPM(집중과 안정), 110~125 BPM(활동성과 활력).
+                            <br>4) <em>분위기(Mood):</em> Professional, Thoughtful, Inspiring, Minimalist 등.
+                        </p>
+                        <p>
+                            • <strong>웹 오디오(Web Audio API) 합성 원리:</strong>
+                            브라우저의 오디오 컨텍스트(AudioContext)에서 오실레이터(OscillatorNode)와 게인 노드(GainNode)를 제어하여, 외부 대용량 MP3 파일 로딩 없이도 순수 코드로 화음 진행(D Major / B Minor)과 엔벨로프(Attack-Decay-Sustain-Release)를 합성하는 원리를 학습했습니다.
+                        </p>
                     </div>
 
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">3. 결과물</strong>
-                        <p>• 남녀 캐릭터 시트 및 도서관 독서 씬 연속 생성 성공. (video.html 갤러리 연동)</p>
-                        <div class="pt-2 flex flex-wrap gap-2">
-                            <a href="ChatGPT%20이미지%20생성/인물%20생성%20프롬프트%20(20213528%20이종건).pptx" download class="rounded bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">인물생성프롬프트 PPTX ↓</a>
+                    <div class="md:col-span-5 space-y-3 rounded-2xl bg-slate-50/70 p-5 border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm">수업 자료 및 음원 파일</h3>
+                        <div class="space-y-1.5">
+                            <a href="assets/audio/p4_ambient_bgm.wav" download class="block text-blue-700 hover:underline">
+                                🎵 전역 배경음악 파일 (WAV 다운로드) ↓
+                            </a>
+                            <a href="강의%20내용/Claude%20Motion.docx" download class="block text-blue-700 hover:underline">
+                                📝 음악 동기화 기획서 (DOCX) ↓
+                            </a>
                         </div>
-                    </div>
-                </div>
-            </article>
 
-            <!-- Note 6: 20초 연속 이미지 & 스타벅스 컵 -->
-            <article data-cat="media" class="note-card rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-800">이미지·영상</span>
-                        <h2 class="text-lg font-bold text-slate-900">ABSOLUTE CONTINUITY LOCK: 스타벅스 컵 소품 고정과 9단계 키프레임</h2>
-                    </div>
-                    <span class="font-mono text-xs text-slate-400">LAB NOTE #06 · 원본: 20초_연속_이미지_생성_프롬프트_최종본_스타벅스컵.docx</span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">1. 시간차 렌더링 통제 원리</strong>
-                        <p>• 20초 시퀀스(00s~20s, 9개 키프레임)에서 여성 인물이 왼손에 쥔 <strong>White ceramic Starbucks coffee cup (green siren logo)</strong>이 게이트 통과, 엘리베이터 버튼 누르기, 대기 전 과정에서 절대 오른손으로 바뀌거나 사라지지 않도록 음수 프롬프트 및 직전 프레임 참조 체계 설계.</p>
-                    </div>
-
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">2. 4K 키프레임 결과물</strong>
-                        <p>• 9단계 키프레임 PNG 및 영상 생성 완료. (video.html에 4K 갤러리 구현)</p>
-                        <div class="pt-2 flex flex-wrap gap-2">
-                            <a href="강의%20내용/20초_연속_이미지_생성_프롬프트_최종본_스타벅스컵.docx" download class="rounded bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">프롬프트 DOCX 다운로드 ↓</a>
-                            <a href="ChatGPT%20이미지%20생성/pretty_face_keyframes_9_4K/keyframe_00s_pretty_face_4K.png" target="_blank" class="rounded bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">00s 4K 키프레임 ↗</a>
+                        <h3 class="font-bold text-slate-900 text-sm pt-2">관련 실습 구현</h3>
+                        <p class="text-slate-600">
+                            본 포트폴리오 상단의 전역 BGM ON/OFF 기능과 30초 모션 플레이어에 적용되었습니다:
+                        </p>
+                        <div class="pt-1 flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-slate-800 text-[11px] font-medium">
+                                <span>상단 전역 음악 토글 연동</span>
+                            </span>
+                            <a href="video.html#motion-showcase" class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-slate-800 hover:bg-slate-100 font-medium">
+                                <span>모션 플레이어 BGM 확인 →</span>
+                            </a>
                         </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Note 7: 잭다니엘 광고 & Google Flow -->
-            <article data-cat="media" class="note-card rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-800">이미지·영상</span>
-                        <h2 class="text-lg font-bold text-slate-900">상업용 광고 영상 제작: 잭 다니엘스 위스키 &amp; Google Flow AI</h2>
-                    </div>
-                    <span class="font-mono text-xs text-slate-400">LAB NOTE #07 · 원본: 과제_01_잭다니엘_위스키_광고_설명서.docx</span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">1. 광고 연출 설계</strong>
-                        <p>• 오크통 숙성 창고의 따뜻한 호박색 조명, 온더락 잔의 구형 얼음, 잭 다니엘스 사각 보틀의 라벨 디테일을 10초 광고 영상 전반에 걸쳐 고정.</p>
-                        <p>• 카메라 워크: 0~2초 클로즈업 $\rightarrow$ 2~5초 Push-in 및 시음 $\rightarrow$ 8~10초 보이스오버 립싱크 매칭.</p>
-                    </div>
-
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">2. 실제 렌더링 MP4 비디오</strong>
-                        <p>• Google Flow 및 Kling 멀티 모델 렌더링 비교 완료. (video.html에 플레이어 임베드)</p>
-                        <div class="pt-2 flex flex-wrap gap-2">
-                            <a href="Google%20Flow%20영상%20만들기/Woman_drinking_whiskey_in_cellar_20260923163225.mp4" target="_blank" class="rounded bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">광고 영상 MP4 재생 ↗</a>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Note 8: Claude Motion 인포그래픽 -->
-            <article data-cat="media" class="note-card rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-800">이미지·영상</span>
-                        <h2 class="text-lg font-bold text-slate-900">HTML5 Canvas/SVG + 30초 오리지널 BGM 모션 인포그래픽</h2>
-                    </div>
-                    <span class="font-mono text-xs text-slate-400">LAB NOTE #08 · 원본: Claude Motion.docx</span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">1. 단일 파일 웹 모션 엔진</strong>
-                        <p>• 외부 무거운 영상 라이브러리 없이 순수 HTML5 SVG 벡터 애니메이션과 requestAnimationFrame 루프로 구동되는 30초(6씬 × 5초) 교육용 모션 플레이어 구현.</p>
-                        <p>• D Major / B Minor 6개 화음 진행의 30초 오리지널 Instrumental BGM(WAV)을 직접 합성하여 장면 전환과 1:1 동기화.</p>
-                    </div>
-
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">2. 작품 3종 라인업 &amp; 다운로드</strong>
-                        <p>• 1) 한림대 생명과학과 30초 모션, 2) P4 로켓프레시 30초 모션, 3) 택배 라스트마일 모션.</p>
-                        <div class="pt-2 flex flex-wrap gap-2">
-                            <a href="Claude%20Motion/P4_로켓프레시_30초_Motion_Effect.html" target="_blank" class="rounded bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">P4 모션 플레이어 ↗</a>
-                            <a href="Claude%20Motion/Claude_Motion_택배%20라스트마일.mp4" target="_blank" class="rounded bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">라스트마일 영상 MP4 ↗</a>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Note 9: Google GEMS & Grill-me -->
-            <article data-cat="agent" class="note-card rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded-md bg-violet-50 border border-violet-200 px-2.5 py-1 text-xs font-bold text-violet-800">GEMS·에이전트</span>
-                        <h2 class="text-lg font-bold text-slate-900">Google GEMS &amp; Grill-me 역질문 기반 PDF 카드뉴스 에디터</h2>
-                    </div>
-                    <span class="font-mono text-xs text-slate-400">LAB NOTE #09 · 원본: Google GEMS.docx</span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">1. 게이트키핑 역질문(Grill-me) 구조</strong>
-                        <p>• 사용자가 PDF를 업로드했을 때 AI가 멋대로 카드뉴스를 찍어내지 않고, 핵심 포인트 5~10개를 요약 보고한 후 "타겟 독자, 장수, 강조할 키워드"를 역질문하여 확정하도록 프로세스를 엄격히 제어.</p>
-                    </div>
-
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">2. 실제 제작 7장 카드뉴스 산출물</strong>
-                        <p>• 신입생 대학생활 가이드 7장 카드뉴스 완벽 제작. (agent.html에 7장 갤러리 구현)</p>
-                        <div class="pt-2 flex flex-wrap gap-2">
-                            <a href="GEMS%20쿠팡/GEMS/PDF%20카드뉴스%20신입생.pdf" target="_blank" class="rounded bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">신입생 카드뉴스 PDF ↗</a>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Note 10: 웹페이지 AI & Netlify 배포 -->
-            <article data-cat="agent" class="note-card rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded-md bg-violet-50 border border-violet-200 px-2.5 py-1 text-xs font-bold text-violet-800">GEMS·에이전트</span>
-                        <h2 class="text-lg font-bold text-slate-900">GitHub 워크플로우 및 Netlify 프로덕션 CI/CD 웹 배포</h2>
-                    </div>
-                    <span class="font-mono text-xs text-slate-400">LAB NOTE #10 · 원본: 웹페이지 AI.docx</span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">1. 배포 아키텍처</strong>
-                        <p>• 로컬 Git 브랜칭 모델(`feature/` $\rightarrow$ `main`)과 Netlify Webhook 연동을 통한 자동 프로덕션 빌드·배포 파이프라인 수립.</p>
-                        <p>• Clean Academic 디자인 토큰 및 반응형 뷰포트 최적화.</p>
-                    </div>
-
-                    <div class="space-y-2 rounded-xl bg-slate-50/70 p-4 border border-slate-100">
-                        <strong class="text-slate-900 block text-xs font-bold">2. 라이브 호스팅 URL</strong>
-                        <p>• 실제 인터넷 주소: <a href="https://aismartwork20213528.netlify.app/" target="_blank" class="text-blue-700 underline font-semibold">https://aismartwork20213528.netlify.app/</a></p>
                     </div>
                 </div>
             </article>
@@ -470,49 +653,5 @@
 
     <div id="site-footer"></div>
     <script src="assets/shared.js"></script>
-    <script>
-        // Note Search & Filter Logic
-        (function() {
-            const searchInput = document.getElementById('note-search');
-            const filterBtns = document.querySelectorAll('.note-filter-btn');
-            const noteCards = document.querySelectorAll('.note-card');
-
-            let currentCat = 'all';
-            let currentKeyword = '';
-
-            function applyFilter() {
-                noteCards.forEach(card => {
-                    const cat = card.getAttribute('data-cat') || '';
-                    const text = card.textContent.toLowerCase();
-                    const matchesCat = (currentCat === 'all' || cat === currentCat);
-                    const matchesKeyword = !currentKeyword || text.includes(currentKeyword);
-
-                    if (matchesCat && matchesKeyword) {
-                        card.style.display = '';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            }
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => {
-                        b.className = 'note-filter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-slate-700 hover:bg-slate-200';
-                    });
-                    btn.className = 'note-filter-btn rounded-lg bg-slate-900 px-3 py-1.5 text-white font-semibold shadow-xs';
-                    currentCat = btn.getAttribute('data-note-filter') || 'all';
-                    applyFilter();
-                });
-            });
-
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => {
-                    currentKeyword = e.target.value.trim().toLowerCase();
-                    applyFilter();
-                });
-            }
-        })();
-    </script>
 </body>
 </html>
