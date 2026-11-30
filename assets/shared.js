@@ -18,13 +18,14 @@
                 label: '기말 프로젝트',
                 badge: 'PBL 04',
                 highlight: true,
-                childIds: ['p4-overview', 'data', 'p4-ebook', 'p4-video', 'p4-motion', 'p4-downloads'],
+                childIds: ['p4-overview', 'data', 'p4-media', 'p4-ebook', 'p4-flipbook', 'p4-downloads'],
                 items: [
-                    { id: 'p4-overview', href: 'data.html#p4-overview', label: '프로젝트 개요', desc: '신선식품 시간 제약과 비대칭 비용 딜레마', icon: '🎯' },
-                    { id: 'data', href: 'data.html#analysis', label: '수요·재고 분석', desc: '쿠팡 PBL 04 머신러닝 & Newsvendor 발주 최적화', icon: '📊' },
-                    { id: 'p4-ebook', href: 'p4-analysis/index.html', label: 'P4 E-book 보고서', desc: '8개 챕터 디지털 모노그래프 & PDF 인쇄 지원', icon: '📖' },
-                    { id: 'p4-video', href: 'video.html#p4-ai-video', label: 'P4 AI 콘셉트 영상 & 30s 모션', desc: '신선식품 AI 영상(MP4) 및 인터랙티브 모션 플레이어', icon: '🎬' },
-                    { id: 'p4-downloads', href: 'data.html#deliverables', label: '원본 데이터·코드 다운로드', desc: 'CSV 원본, analysis.py, 독립 감사 로그 전수 공개', icon: '💾' }
+                    { id: 'p4-overview', href: 'data.html#p4-overview', label: '1. P4 프로젝트 개요', desc: '신선식품 시간 제약과 비대칭 비용 딜레마', icon: '🎯' },
+                    { id: 'data', href: 'data.html#analysis', label: '2. 데이터 분석 및 최종 보고서', desc: '쿠팡 PBL 04 머신러닝 & Newsvendor 발주 최적화', icon: '📊' },
+                    { id: 'p4-media', href: 'p4-analysis/media.html', label: '3. P4 AI 영상 및 Motion Effect', desc: 'Full HD 콘셉트 영상, 6종 갤러리 & 모션', icon: '🎬' },
+                    { id: 'p4-ebook', href: 'p4-analysis/index.html', label: '4. 상세 Web E-book', desc: '8개 챕터 디지털 모노그래프 & PDF 인쇄 지원', icon: '📖' },
+                    { id: 'p4-flipbook', href: 'p4-analysis/index.html#p4-book-section', label: '5. 3D Flipbook', desc: '실제 책장 넘김 양장본 뷰어 & 모달 재생', icon: '📘' },
+                    { id: 'p4-downloads', href: 'data.html#deliverables', label: '6. 원본 데이터·코드·결과물', desc: 'CSV 원본, analysis.py, 독립 감사 로그 전수 공개', icon: '💾' }
                 ]
             },
             {
@@ -159,6 +160,28 @@
         });
     }
 
+    function resolveHref(href) {
+        if (!href || href.startsWith('http://') || href.startsWith('https://') || href.startsWith('//') || href.startsWith('#')) {
+            return href;
+        }
+        const isSubdir = window.location.pathname.includes('/p4-analysis/') || window.location.pathname.includes('/ebook/');
+        if (!isSubdir) return href;
+        
+        if (window.location.pathname.includes('/p4-analysis/')) {
+            if (href.startsWith('p4-analysis/')) {
+                return href.replace('p4-analysis/', '');
+            }
+            return '../' + href;
+        }
+        if (window.location.pathname.includes('/ebook/')) {
+            if (href.startsWith('ebook/')) {
+                return href.replace('ebook/', '');
+            }
+            return '../' + href;
+        }
+        return '../' + href;
+    }
+
     function renderNavigation() {
         const navContainer = document.getElementById('site-nav');
         if (!navContainer) return;
@@ -169,7 +192,7 @@
         const leftSinglesHtml = NAV_CONFIG.singlesLeft.map(item => {
             const isActive = item.id === activeId;
             return `
-                <a href="${item.href}" class="rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                <a href="${resolveHref(item.href)}" class="rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
                     isActive ? 'bg-slate-900 text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
                 }">
                     ${item.label}
@@ -185,7 +208,7 @@
             const itemsList = group.items.map(child => {
                 const isChildActive = child.id === activeId;
                 return `
-                    <a href="${child.href}" class="flex items-start gap-2.5 rounded-xl p-2.5 transition-colors ${
+                    <a href="${resolveHref(child.href)}" class="flex items-start gap-2.5 rounded-xl p-2.5 transition-colors ${
                         isChildActive ? 'bg-blue-50 text-blue-900 font-semibold' : 'hover:bg-slate-50 text-slate-700'
                     }">
                         <span class="mt-0.5 text-base shrink-0" aria-hidden="true">${child.icon}</span>
@@ -228,7 +251,7 @@
         const rightSinglesHtml = NAV_CONFIG.singlesRight.map(item => {
             const isActive = item.id === activeId;
             return `
-                <a href="${item.href}" class="rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                <a href="${resolveHref(item.href)}" class="rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
                     isActive ? 'bg-slate-900 text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
                 }">
                     ${item.label}
@@ -241,7 +264,7 @@
             const items = group.items.map(child => {
                 const isChildActive = child.id === activeId;
                 return `
-                    <a href="${child.href}" class="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium ${
+                    <a href="${resolveHref(child.href)}" class="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium ${
                         isChildActive ? 'bg-blue-50 text-blue-900 font-semibold' : 'text-slate-600 hover:bg-slate-50'
                     }">
                         <span class="flex items-center gap-2"><span aria-hidden="true">${child.icon}</span> ${child.label}</span>
@@ -252,6 +275,13 @@
 
             return `
                 <div class="pt-2.5 mt-2.5 border-t border-slate-100">
+                    <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">${group.label} · ${group.badge}</div>
+                    <div class="space-y-1 mt-1">
+                        ${items}
+                    </div>
+                </div>
+            `;
+        }).join('');
                     <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">${group.label} · ${group.badge}</div>
                     <div class="space-y-1 mt-1">
                         ${items}
@@ -303,7 +333,7 @@
                 <!-- Mobile Menu Container -->
                 <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-4 py-3 lg:hidden shadow-lg">
                     <div class="space-y-1">
-                        <a href="index.html" class="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium ${
+                        <a href="${resolveHref('index.html')}" class="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium ${
                             activeId === 'home' ? 'bg-slate-900 text-white font-semibold' : 'text-slate-700 hover:bg-slate-100'
                         }">
                             <span>홈 (포트폴리오 소개)</span>
@@ -311,7 +341,7 @@
                         </a>
                         ${mobileGroupsHtml}
                         <div class="pt-2 mt-2 border-t border-slate-100">
-                            <a href="notes.html" class="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium ${
+                            <a href="${resolveHref('notes.html')}" class="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium ${
                                 activeId === 'notes' ? 'bg-slate-900 text-white font-semibold' : 'text-slate-700 hover:bg-slate-100'
                             }">
                                 <span>강의 기록 (주차별 필기 &amp; 공식 자료)</span>
@@ -382,13 +412,14 @@
                             </p>
                         </div>
                         <div class="md:col-span-3 space-y-2">
-                            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">주요 산출물 바로가기</h4>
+                            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">기말 프로젝트 바로가기</h4>
                             <ul class="space-y-1.5 text-slate-500">
-                                <li><a href="data.html" class="hover:text-blue-600 transition">기말 프로젝트 (쿠팡 PBL 04)</a></li>
-                                <li><a href="p4-analysis/index.html" class="hover:text-blue-600 transition">P4 디지털 연구 E-Book</a></li>
-                                <li><a href="video.html#p4-ai-video" class="hover:text-blue-600 transition">P4 AI 콘셉트 영상 &amp; 30초 모션</a></li>
-                                <li><a href="reports.html" class="hover:text-blue-600 transition">문서·발표자료 자동화</a></li>
-                                <li><a href="notes.html" class="hover:text-blue-600 transition">주차별 강의 기록</a></li>
+                                <li><a href="${resolveHref('data.html#p4-overview')}" class="hover:text-blue-600 transition">1. P4 프로젝트 개요</a></li>
+                                <li><a href="${resolveHref('data.html#analysis')}" class="hover:text-blue-600 transition">2. 데이터 분석 및 최종 보고서</a></li>
+                                <li><a href="${resolveHref('p4-analysis/media.html')}" class="hover:text-blue-600 transition">3. P4 AI 영상 및 Motion Effect</a></li>
+                                <li><a href="${resolveHref('p4-analysis/index.html')}" class="hover:text-blue-600 transition">4. 상세 Web E-book</a></li>
+                                <li><a href="${resolveHref('p4-analysis/index.html#p4-book-section')}" class="hover:text-blue-600 transition">5. 3D Flipbook</a></li>
+                                <li><a href="${resolveHref('data.html#deliverables')}" class="hover:text-blue-600 transition">6. 원본 데이터·코드·결과물</a></li>
                             </ul>
                         </div>
                         <div class="md:col-span-4 space-y-2">
@@ -397,8 +428,8 @@
                                 P4 실습 데이터는 학업용 가상 시나리오 데이터셋(10,860건)이며, 모든 수치는 <code class="font-mono text-blue-700">analysis.py</code> 및 <code class="font-mono text-blue-700">AI_REVIEW_LOG.md</code>를 통해 100% 재현 가능합니다.
                             </p>
                             <div class="pt-2 flex flex-wrap gap-2 text-[11px]">
-                                <a href="CONTENT_SOURCES.md" target="_blank" class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-slate-700 hover:bg-slate-100">근거 자료 명세서 (MD) ↗</a>
-                                <a href="CV_Jonggeon_Lee.docx" download class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-slate-700 hover:bg-slate-100">이종건 CV ↓</a>
+                                <a href="${resolveHref('CONTENT_SOURCES.md')}" target="_blank" class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-slate-700 hover:bg-slate-100">근거 자료 명세서 (MD) ↗</a>
+                                <a href="${resolveHref('CV_Jonggeon_Lee.docx')}" download class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-slate-700 hover:bg-slate-100">이종건 CV ↓</a>
                             </div>
                         </div>
                     </div>

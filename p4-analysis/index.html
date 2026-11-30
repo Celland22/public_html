@@ -29,16 +29,19 @@
         .editorial-body { line-height: 1.82; color: #334155; word-break: keep-all; }
         .reader-card { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
         .reader-card:hover { border-color: #cbd5e1; }
+        .print-only { display: none; }
         
         /* Print & PDF Export Stylesheet */
         @media print {
             body { background: white !important; color: black !important; font-size: 11pt; }
-            .no-print, nav, #reading-progress-bar, #toc-drawer, .chapter-nav-btn, #p4-book-section { display: none !important; }
+            .no-print, nav, #reading-progress-bar, #toc-drawer, .chapter-nav-btn, #p4-book-section, video, #p4-video-modal { display: none !important; }
+            .print-only { display: block !important; }
             .print-page-break { page-break-before: always; break-before: page; }
             .print-cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
-            img { max-width: 100% !important; page-break-inside: avoid; }
-            table { page-break-inside: avoid; }
-            .chapter-section { margin-top: 3rem !important; margin-bottom: 3rem !important; }
+            img { max-width: 100% !important; page-break-inside: avoid; break-inside: avoid; }
+            table { page-break-inside: avoid; break-inside: avoid; }
+            .chapter-section { margin-top: 2.5rem !important; margin-bottom: 2.5rem !important; }
+            .formula-box, .katex-display, .math-block { page-break-inside: avoid; break-inside: avoid; }
         }
 
         /* ======================================================== */
@@ -357,9 +360,13 @@
                         <span class="font-mono text-[10px] text-slate-400 block">CHAPTER 08</span>
                         <strong>결론 및 실제 도입의 한계</strong>
                     </a>
+                    <a href="#ch9" class="toc-link block p-2 rounded-lg bg-violet-50/70 border border-violet-200/70 hover:bg-violet-100 transition text-violet-950">
+                        <span class="font-mono text-[10px] text-violet-600 font-bold block">CHAPTER 09</span>
+                        <strong>🎬 AI 영상 및 스토리보드</strong>
+                    </a>
                     <a href="#p4-book-section" class="toc-link block p-2 rounded-lg bg-indigo-50/80 border border-indigo-200/80 hover:bg-indigo-100 transition text-indigo-950 sm:col-span-2">
                         <span class="font-mono text-[10px] text-indigo-600 font-bold block">SPECIAL 3D INTERACTIVE</span>
-                        <strong>📖 P4 연구보고서 — 실제 책으로 읽기 (16p)</strong>
+                        <strong>📖 P4 연구보고서 — 실제 책으로 읽기 (3D Flipbook)</strong>
                     </a>
                     <a href="#appendix" class="toc-link block p-2 rounded-lg hover:bg-slate-100 transition text-slate-700">
                         <span class="font-mono text-[10px] text-slate-400 block">APPENDIX</span>
@@ -1107,6 +1114,239 @@
                 <a href="#ch7" class="chapter-nav-btn text-slate-500 hover:text-slate-800 transition">
                     ← 07. 정책별 손익 비교 &amp; 백테스트
                 </a>
+                <a href="#ch9" class="chapter-nav-btn font-semibold text-violet-700 hover:text-violet-900 transition flex items-center gap-1">
+                    <span>09. AI 영상 및 비주얼 스토리보드 →</span>
+                </a>
+            </footer>
+        </article>
+
+        <!-- ======================================================== -->
+        <!-- CHAPTER 09: P4 AI 콘셉트 영상 & 스토리보드 미디어 센터             -->
+        <!-- ======================================================== -->
+        <article id="ch9" class="chapter-section print-page-break space-y-6">
+            <header class="border-b border-slate-200 pb-4">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-slate-400">Chapter 09</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                    AI 기반 시네마틱 영상 및 문제 해결 비주얼 커뮤니케이션
+                </h2>
+                <p class="text-xs text-slate-500 mt-1 font-mono">Generative AI Video, 6-Scene Storyboard &amp; Interactive Motion Synthesis</p>
+            </header>
+
+            <div class="editorial-body space-y-5">
+                <p class="editorial-lead">
+                    머신러닝 수요예측과 Newsvendor 발주 최적화 이론의 복잡한 수리적 원리를 물류 현장 관리자와 경영진에게 직관적으로 전달하기 위해, 최신 <strong>생성형 AI(Generative AI)</strong>를 활용하여 <strong>30.25초 Full HD 시네마틱 영상(`p4_new_motion.mp4`)</strong>과 <strong>6종의 스토리보드 키비주얼</strong>을 기획·제작했습니다.
+                </p>
+
+                <!-- Video Player Container (Screen View) -->
+                <div class="no-print space-y-3 rounded-2xl border border-slate-200 bg-slate-900/95 p-4 sm:p-6 shadow-md text-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-violet-600/30 text-violet-300 font-mono text-xs font-bold">
+                                1080p FULL HD · 30.25s
+                            </span>
+                            <h3 class="text-sm font-bold text-white">쿠팡 로켓프레시 P4 신선식품 재고 최적화 AI 콘셉트 영상</h3>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] text-slate-400">
+                            <span class="rounded bg-slate-800 px-2 py-0.5 border border-slate-700">Faststart Web-Optimized</span>
+                            <span class="rounded bg-slate-800 px-2 py-0.5 border border-slate-700">AAC Stereo</span>
+                        </div>
+                    </div>
+
+                    <div class="relative overflow-hidden rounded-xl bg-black border border-slate-800 shadow-inner">
+                        <video
+                            controls
+                            playsinline
+                            preload="none"
+                            poster="../p4_assets/images/05_start_frame.png"
+                            class="w-full aspect-video object-contain bg-black"
+                        >
+                            <source src="../p4_assets/video/p4_new_motion.mp4" type="video/mp4">
+                            브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+                        </video>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1">
+                        <span class="flex items-center gap-1.5">
+                            <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+                            <span>영상 재생 컨트롤러를 통해 전체화면 및 음량을 조절할 수 있습니다.</span>
+                        </span>
+                        <a href="media.html" class="text-blue-400 hover:text-blue-300 font-semibold underline">
+                            P4 전용 미디어 센터 단독관 바로가기 ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Print Fallback (Shown only in print/PDF) -->
+                <div class="print-only p-4 rounded-xl border border-slate-300 bg-slate-50 space-y-2">
+                    <strong class="text-sm font-bold text-slate-900 block">[연구 산출물 영상 안내] P4 AI 콘셉트 영상 (Full HD MP4, 30.25초)</strong>
+                    <img src="../p4_assets/images/05_start_frame.png" alt="P4 AI 콘셉트 영상 대표 프레임" class="w-full rounded-lg border border-slate-200">
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        *본 영상은 온라인 웹 전자책(`p4-analysis/index.html`) 및 미디어 센터(`p4-analysis/media.html`)에서 실시간 시청 가능하며, 신선식품 유통기한(2~10일) 시간 압박과 머신러닝 수요예측 기반 폐기 절감 과정을 4단계 서사로 연출했습니다.
+                    </p>
+                </div>
+
+                <!-- 4-Stage Narrative Breakdown -->
+                <div class="space-y-3 pt-2">
+                    <h3 class="text-base font-bold text-slate-900">4단계 서사 구조(Narrative Blueprint)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1.5">
+                            <span class="font-mono text-[10px] font-bold text-blue-700 block">ACT 01 · 00:00~00:05</span>
+                            <h4 class="font-bold text-slate-900">새벽배송의 이면 — 시간과의 전쟁</h4>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">
+                                로켓프레시 로고와 새벽 배송 트럭, 2~10일이라는 극단적인 유통기한의 시간 압박을 제시하며 문제 제기.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1.5">
+                            <span class="font-mono text-[10px] font-bold text-rose-700 block">ACT 02 · 00:05~00:15</span>
+                            <h4 class="font-bold text-slate-900">과잉과 과소의 진퇴양난</h4>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">
+                                물류 관리자의 고뇌와 콜드체인 FC 현장에서 발생하는 잔여 재고 폐기 및 품절 기회 손실의 상충 딜레마.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1.5">
+                            <span class="font-mono text-[10px] font-bold text-violet-700 block">ACT 03 · 00:15~00:23</span>
+                            <h4 class="font-bold text-slate-900">머신러닝과 통계 최적화</h4>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">
+                                HistGradientBoosting 기반 비선형 수요예측과 Newsvendor 임계비율($CR$)을 결합한 최적 발주 알고리즘 도입.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1.5">
+                            <span class="font-mono text-[10px] font-bold text-emerald-700 block">ACT 04 · 00:23~00:30</span>
+                            <h4 class="font-bold text-slate-900">폐기 없는 스마트 물류의 미래</h4>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">
+                                대규모 폐기 손실 절감과 신선도 보장의 양립을 실현하며 지속 가능한 새벽배송 물류 비전 완결.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Discrepancy Clarification Box -->
+                <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/80 text-xs text-amber-950 space-y-1.5">
+                    <div class="flex items-center gap-1.5 font-bold text-amber-900">
+                        <span>⚠️</span>
+                        <span>[학술적 엄밀성 공지] 영상 시안 수치(25.3%)와 정량 백테스트 실증 수치(-53.09%) 비교 설명</span>
+                    </div>
+                    <p class="leading-relaxed text-amber-900">
+                        영상 4막 스토리보드(`04_25_3_concept.png`)에 기재된 <strong>"폐기 손실 25.3% 감축"</strong>은 생성형 AI 영상 기획 및 그래픽 시안 제작 단계에서 사용된 <strong>시각 디자인용 예시 수치(Mock-up)</strong>입니다.
+                    </p>
+                    <p class="leading-relaxed text-amber-900">
+                        실제 본 캡스톤 프로젝트의 파이썬 분석 파이프라인(`analysis.py`)과 `outputs/policy_comparison.csv` 단일기간 정밀 백테스트를 통해 공학적으로 실증된 최종 성과는 <strong>폐기 손실 53.09% 대폭 감축(-1억 1,595만 원, 폐기 수량 42,004개 → 19,377개로 -53.87% 절감)</strong> 및 <strong>월 순이익 +13.96% 개선(+1억 1,808만 원)</strong>입니다. 학술 연구 및 정량 평가의 기준은 정밀 백테스트 실측치인 53.09%입니다.
+                    </p>
+                </div>
+
+                <!-- 6-Image Storyboard Gallery -->
+                <div class="space-y-3 pt-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-bold text-slate-900">6종 스토리보드 키비주얼 갤러리</h3>
+                        <span class="text-xs text-slate-500">이미지 클릭 시 고화질 확대(Lightbox)</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="cursor-pointer group rounded-xl border border-slate-200 bg-white p-2 hover:border-blue-400 transition shadow-xs" onclick="p4FlipEngine.openLightbox('../p4_assets/images/01_inventory_concern.png', '스토리보드 01 · 새벽 발주 딜레마')">
+                            <div class="aspect-video overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center">
+                                <img src="../p4_assets/images/01_inventory_concern.png" alt="01. 재고 관리자의 새벽 딜레마" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            </div>
+                            <div class="mt-2 text-[11px] leading-tight">
+                                <strong class="font-bold text-slate-900 block truncate">01. 새벽 발주 딜레마</strong>
+                                <span class="text-slate-500 text-[10px]">유통기한 임박 경고와 고뇌</span>
+                            </div>
+                        </div>
+
+                        <div class="cursor-pointer group rounded-xl border border-slate-200 bg-white p-2 hover:border-blue-400 transition shadow-xs" onclick="p4FlipEngine.openLightbox('../p4_assets/images/02_inventory_worker.png', '스토리보드 02 · 풀필먼트 센터 현장 작업')">
+                            <div class="aspect-video overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center">
+                                <img src="../p4_assets/images/02_inventory_worker.png" alt="02. 물류센터 현장 작업" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            </div>
+                            <div class="mt-2 text-[11px] leading-tight">
+                                <strong class="font-bold text-slate-900 block truncate">02. 풀필먼트 센터 현장</strong>
+                                <span class="text-slate-500 text-[10px]">냉장·냉동 FC 피킹 작업</span>
+                            </div>
+                        </div>
+
+                        <div class="cursor-pointer group rounded-xl border border-slate-200 bg-white p-2 hover:border-blue-400 transition shadow-xs" onclick="p4FlipEngine.openLightbox('../p4_assets/images/03_analysis.png', '스토리보드 03 · AI 분석 대시보드')">
+                            <div class="aspect-video overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center">
+                                <img src="../p4_assets/images/03_analysis.png" alt="03. 데이터 기반 수요 분석" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            </div>
+                            <div class="mt-2 text-[11px] leading-tight">
+                                <strong class="font-bold text-slate-900 block truncate">03. AI 분석 대시보드</strong>
+                                <span class="text-slate-500 text-[10px]">머신러닝 수요예측 시각화</span>
+                            </div>
+                        </div>
+
+                        <div class="cursor-pointer group rounded-xl border border-slate-200 bg-white p-2 hover:border-blue-400 transition shadow-xs" onclick="p4FlipEngine.openLightbox('../p4_assets/images/04_25_3_concept.png', '스토리보드 04 · 폐기 감축 목표 달성 시안')">
+                            <div class="aspect-video overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center">
+                                <img src="../p4_assets/images/04_25_3_concept.png" alt="04. 폐기 절감 목표 달성" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            </div>
+                            <div class="mt-2 text-[11px] leading-tight">
+                                <strong class="font-bold text-slate-900 block truncate">04. 폐기 절감 달성 시안</strong>
+                                <span class="text-slate-500 text-[10px]">스토리보드 25.3% 콘셉트 프레임</span>
+                            </div>
+                        </div>
+
+                        <div class="cursor-pointer group rounded-xl border border-slate-200 bg-white p-2 hover:border-blue-400 transition shadow-xs" onclick="p4FlipEngine.openLightbox('../p4_assets/images/05_start_frame.png', '스토리보드 05 · 오프닝 스타트 프레임')">
+                            <div class="aspect-video overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center">
+                                <img src="../p4_assets/images/05_start_frame.png" alt="05. 영상 오프닝 스타트 프레임" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            </div>
+                            <div class="mt-2 text-[11px] leading-tight">
+                                <strong class="font-bold text-slate-900 block truncate">05. 오프닝 타이틀</strong>
+                                <span class="text-slate-500 text-[10px]">로켓프레시 새벽배송 프롤로그</span>
+                            </div>
+                        </div>
+
+                        <div class="cursor-pointer group rounded-xl border border-slate-200 bg-white p-2 hover:border-blue-400 transition shadow-xs" onclick="p4FlipEngine.openLightbox('../p4_assets/images/06_end_frame.png', '스토리보드 06 · 엔딩 비전 프레임')">
+                            <div class="aspect-video overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center">
+                                <img src="../p4_assets/images/06_end_frame.png" alt="06. 스마트 물류 비전 엔드 프레임" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            </div>
+                            <div class="mt-2 text-[11px] leading-tight">
+                                <strong class="font-bold text-slate-900 block truncate">06. 엔딩 비전 프레임</strong>
+                                <span class="text-slate-500 text-[10px]">무폐기·스마트 로지스틱스 결론</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison: AI Video vs SVG Motion Effect -->
+                <div class="space-y-3 pt-2">
+                    <h3 class="text-base font-bold text-slate-900">AI 시네마틱 영상(MP4) vs 브라우저 인터랙티브 SVG 모션 비교</h3>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-700 font-semibold">
+                                <tr>
+                                    <th class="px-4 py-3">비교 항목</th>
+                                    <th class="px-4 py-3 text-violet-900 font-bold">🎬 신규 AI 시네마틱 영상 (MP4)</th>
+                                    <th class="px-4 py-3 text-blue-900 font-bold">⚡ 인터랙티브 SVG 모션 인포그래픽</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                <tr>
+                                    <td class="px-4 py-2.5 font-medium text-slate-800">렌더링 엔진</td>
+                                    <td class="px-4 py-2.5 text-slate-600">Full HD 1080p MP4 비디오 스트리밍</td>
+                                    <td class="px-4 py-2.5 text-slate-600">HTML5 Canvas + SVG 브라우저 실시간 렌더링</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 font-medium text-slate-800">음향 시스템</td>
+                                    <td class="px-4 py-2.5 text-slate-600">비디오 트랙 내장 고음질 오디오</td>
+                                    <td class="px-4 py-2.5 text-slate-600">Web Audio API 신시사이저 실시간 사운드</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 font-medium text-slate-800">상호작용성</td>
+                                    <td class="px-4 py-2.5 text-slate-600">재생·일시정지, 탐색바, 전체화면</td>
+                                    <td class="px-4 py-2.5 text-slate-600">6개 장면별 스크립트 점프, 실시간 슬라이더</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 font-medium text-slate-800">교육적 활용도</td>
+                                    <td class="px-4 py-2.5 text-slate-600">스토리텔링 기반 몰입감 및 문제의식 환기</td>
+                                    <td class="px-4 py-2.5 text-slate-600">강의 프레젠테이션 및 구간별 수치 학습</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter Pagination -->
+            <footer class="pt-6 border-t border-slate-100 flex justify-between items-center text-xs no-print">
+                <a href="#ch8" class="chapter-nav-btn text-slate-500 hover:text-slate-800 transition">
+                    ← 08. 결론 및 실제 도입의 한계
+                </a>
                 <a href="#p4-book-section" class="chapter-nav-btn font-semibold text-indigo-700 hover:text-indigo-900 transition flex items-center gap-1">
                     <span>📖 P4 연구보고서 — 책으로 읽기 (3D Flipbook) →</span>
                 </a>
@@ -1123,7 +1363,7 @@
                         <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-mono text-xs font-bold uppercase tracking-wider">
                             Interactive 3D Flipbook
                         </span>
-                        <span class="text-xs text-slate-400 font-mono">30 Academic Pages · Monograph Edition</span>
+                        <span class="text-xs text-slate-400 font-mono">32 Academic Pages · Monograph Edition</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
                         P4 연구보고서 — 책으로 읽기
@@ -1179,7 +1419,9 @@
                             <option value="26">p.26 제11장. 로켓프레시 실무 3단계 로드맵</option>
                             <option value="27">p.27 부록 1. 투명한 품질 감사(Audit) 로그</option>
                             <option value="28">p.28 부록 2. 재현 가능한 데이터·코드 레지스트리</option>
-                            <option value="29">뒷표지 (Back Cover)</option>
+                            <option value="29">p.29 제12장-1. AI 영상 기획 &amp; 서사 구조</option>
+                            <option value="30">p.30 제12장-2. 영상 스틸컷 &amp; 모달 플레이어</option>
+                            <option value="31">뒷표지 (Back Cover)</option>
                         </select>
                     </div>
 
@@ -1254,10 +1496,39 @@
                 </div>
             </div>
 
+            <!-- Video Modal for Flipbook (Zero 3D Interference) -->
+            <div id="p4-video-modal" onclick="p4FlipEngine.closeVideoModal()" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+                <div onclick="event.stopPropagation()" class="bg-slate-900 rounded-2xl max-w-4xl w-full flex flex-col shadow-2xl overflow-hidden border border-slate-700">
+                    <div class="p-3 sm:p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-violet-600/30 text-violet-300 font-mono text-xs font-bold">1080p FULL HD</span>
+                            <h4 class="font-bold text-xs sm:text-sm text-white">쿠팡 로켓프레시 P4 AI 콘셉트 영상</h4>
+                        </div>
+                        <button onclick="p4FlipEngine.closeVideoModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center font-bold text-sm transition cursor-pointer">
+                            ✕
+                        </button>
+                    </div>
+                    <div class="aspect-video bg-black flex items-center justify-center overflow-hidden">
+                        <video id="p4-modal-video" controls playsinline preload="metadata" poster="../p4_assets/images/05_start_frame.png" class="w-full h-full object-contain">
+                            <source src="../p4_assets/video/p4_new_motion.mp4" type="video/mp4">
+                            브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+                        </video>
+                    </div>
+                    <div class="p-3 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <span>⏱ 30.25초 시네마틱</span>
+                            <span>•</span>
+                            <span class="text-amber-300">※ 영상 내 25.3%는 스토리보드 예시이며 실제 정량 백테스트는 -53.09% 감축입니다.</span>
+                        </div>
+                        <a href="media.html" target="_blank" class="text-blue-400 hover:underline font-semibold">미디어 센터 단독관 ↗</a>
+                    </div>
+                </div>
+            </div>
+
             <!-- Chapter Navigation Footer -->
             <footer class="pt-6 border-t border-slate-200 flex justify-between items-center text-xs no-print">
-                <a href="#ch8" class="chapter-nav-btn text-slate-500 hover:text-slate-800 transition">
-                    ← 08. 결론 및 실제 도입의 한계
+                <a href="#ch9" class="chapter-nav-btn text-slate-500 hover:text-slate-800 transition">
+                    ← 09. AI 영상 및 비주얼 스토리보드
                 </a>
                 <a href="#appendix" class="chapter-nav-btn font-semibold text-slate-800 hover:text-indigo-600 transition">
                     부록: 독립 감사 로그 및 산출물 →
@@ -2701,9 +2972,127 @@
                     </div>
                 </div>
 
-                <!-- Page 29: Hardcover Back Cover -->
+                <!-- Page 29: Chapter 12-1. AI Video Conception & 4-Act Narrative Flow -->
                 <div id="p4-raw-p29">
-                    <div class="p4-page page-right p4-cover-hard text-center flex flex-col justify-between items-center h-full" data-page="29">
+                    <div class="p4-page page-left h-full" data-page="29">
+                        <div class="p4-page-header">
+                            <span>Chapter 12. Visual AI Synthesis</span>
+                            <span>30.25s Cinematic Narrative</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-[10px] font-bold text-indigo-700 uppercase tracking-widest">Chapter 12 · Visual AI Narrative</span>
+                            <h3 class="text-base font-extrabold text-slate-900 leading-snug">
+                                제12장: AI 영상 기획 및 4단계 서사 구조
+                            </h3>
+                            <p class="text-[10.5px] text-slate-700 leading-relaxed">
+                                복잡한 머신러닝과 Newsvendor 수리 최적화의 의사결정 원리를 비전문가 및 경영진에게 직관적으로 설득하기 위해 생성형 AI 기반 <strong>30.25초 Full HD 시네마틱 영상</strong>을 기획했습니다.
+                            </p>
+                            
+                            <!-- 4-Stage Flow Card -->
+                            <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5 text-[9.5px]">
+                                <div class="border-b border-slate-200/80 pb-1 flex justify-between items-center">
+                                    <strong class="text-blue-800">1막 (00~05s) 새벽배송의 이면</strong>
+                                    <span class="text-slate-500 font-mono">05_start_frame.png</span>
+                                </div>
+                                <div class="text-slate-600">신선식품 유통기한(2~10일) 시간 압박과 새벽 배송 물류 환경 문제 제기.</div>
+                                
+                                <div class="border-b border-slate-200/80 pb-1 pt-0.5 flex justify-between items-center">
+                                    <strong class="text-rose-800">2막 (05~15s) 과잉과 과소의 진퇴양난</strong>
+                                    <span class="text-slate-500 font-mono">01, 02 이미지</span>
+                                </div>
+                                <div class="text-slate-600">물류 관리자의 고뇌와 FC 현장의 과잉 폐기 vs 과소 품절 상충 딜레마.</div>
+
+                                <div class="border-b border-slate-200/80 pb-1 pt-0.5 flex justify-between items-center">
+                                    <strong class="text-violet-800">3막 (15~23s) 머신러닝 &amp; Newsvendor</strong>
+                                    <span class="text-slate-500 font-mono">03_analysis.png</span>
+                                </div>
+                                <div class="text-slate-600">HistGradientBoosting 비선형 예측과 임계비율(CR) 기반 발주 최적화.</div>
+
+                                <div class="pt-0.5 flex justify-between items-center">
+                                    <strong class="text-emerald-800">4막 (23~30s) 스마트 물류의 미래</strong>
+                                    <span class="text-slate-500 font-mono">04, 06 이미지</span>
+                                </div>
+                                <div class="text-slate-600">폐기 손실 절감과 신선도 보장이 양립하는 지속 가능한 물류 비전.</div>
+                            </div>
+
+                            <!-- Discrepancy Note Box -->
+                            <div class="p-2 rounded-lg border border-amber-200 bg-amber-50/70 text-[9px] text-amber-900 leading-snug">
+                                <strong>⚠️ 영상 시안(25.3%)과 실측치(-53.09%) 소명:</strong> 영상 4막의 "25.3% 감축"은 그래픽 콘셉트 시안(Mock-up)이며, 실제 파이썬 백테스트 검증치는 <strong>폐기 손실 53.09% 절감(-1.16억 원)</strong> 및 <strong>월 순이익 +13.96% 개선(+1.18억 원)</strong>입니다.
+                            </div>
+                        </div>
+                        <div class="p4-page-footer">
+                            <span>AI 스마트워크 캡스톤 연구보고서</span>
+                            <span class="font-bold">29</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 30: Chapter 12-2. Video Frame Gallery & Interactive Modal Player -->
+                <div id="p4-raw-p30">
+                    <div class="p4-page page-right h-full" data-page="30">
+                        <div class="p4-page-header">
+                            <span>Chapter 12. Visual AI Synthesis</span>
+                            <span>Interactive Video Modal Player</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <span class="font-mono text-[10px] font-bold text-slate-400 uppercase tracking-widest">Chapter 12 · Video &amp; Gallery</span>
+                            <h3 class="text-base font-extrabold text-slate-900 leading-snug">
+                                영상 스틸컷 갤러리 &amp; 모달 플레이어
+                            </h3>
+                            
+                            <!-- Video Player Launch Box -->
+                            <div class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/50 space-y-2 text-center">
+                                <div class="aspect-video w-full rounded-lg overflow-hidden bg-slate-900 relative group cursor-pointer" onclick="p4FlipEngine.openVideoModal()">
+                                    <img src="../p4_assets/images/05_start_frame.png" alt="P4 AI 영상 대표 프레임" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition">
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition">
+                                        <div class="h-10 w-10 rounded-full bg-indigo-600/90 text-white flex items-center justify-center text-sm font-bold shadow-lg group-hover:scale-110 transition">
+                                            ▶
+                                        </div>
+                                    </div>
+                                </div>
+                                <button onclick="p4FlipEngine.openVideoModal()" class="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <span>▶</span><span>영상 재생 (Modal Play)</span>
+                                </button>
+                                <div class="text-[9.5px] text-indigo-900">
+                                    3D 책장 회전 왜곡 방지를 위해 깨끗한 모달 플레이어로 Full HD 재생됩니다.
+                                </div>
+                            </div>
+
+                            <!-- 4 Key Visual Thumbnail Grid -->
+                            <div class="grid grid-cols-4 gap-1.5 pt-0.5">
+                                <div class="rounded border border-slate-200 p-1 bg-white cursor-pointer hover:border-indigo-400 transition" onclick="p4FlipEngine.openLightbox('../p4_assets/images/01_inventory_concern.png', '01. 새벽 발주 딜레마')">
+                                    <img src="../p4_assets/images/01_inventory_concern.png" alt="01" class="aspect-video object-cover rounded">
+                                    <span class="block text-[8.5px] text-slate-600 truncate mt-0.5">01. 딜레마</span>
+                                </div>
+                                <div class="rounded border border-slate-200 p-1 bg-white cursor-pointer hover:border-indigo-400 transition" onclick="p4FlipEngine.openLightbox('../p4_assets/images/02_inventory_worker.png', '02. 풀필먼트 센터')">
+                                    <img src="../p4_assets/images/02_inventory_worker.png" alt="02" class="aspect-video object-cover rounded">
+                                    <span class="block text-[8.5px] text-slate-600 truncate mt-0.5">02. FC 현장</span>
+                                </div>
+                                <div class="rounded border border-slate-200 p-1 bg-white cursor-pointer hover:border-indigo-400 transition" onclick="p4FlipEngine.openLightbox('../p4_assets/images/03_analysis.png', '03. AI 대시보드')">
+                                    <img src="../p4_assets/images/03_analysis.png" alt="03" class="aspect-video object-cover rounded">
+                                    <span class="block text-[8.5px] text-slate-600 truncate mt-0.5">03. 분석</span>
+                                </div>
+                                <div class="rounded border border-slate-200 p-1 bg-white cursor-pointer hover:border-indigo-400 transition" onclick="p4FlipEngine.openLightbox('../p4_assets/images/04_25_3_concept.png', '04. 폐기 절감 달성')">
+                                    <img src="../p4_assets/images/04_25_3_concept.png" alt="04" class="aspect-video object-cover rounded">
+                                    <span class="block text-[8.5px] text-slate-600 truncate mt-0.5">04. 목표 달성</span>
+                                </div>
+                            </div>
+
+                            <div class="text-[9.5px] text-slate-500 flex justify-between items-center pt-0.5">
+                                <span>1080p MP4 · 12.28MB Faststart</span>
+                                <a href="media.html" target="_blank" class="text-indigo-600 hover:underline font-semibold">미디어 센터 열람 ↗</a>
+                            </div>
+                        </div>
+                        <div class="p4-page-footer">
+                            <span>AI 스마트워크 캡스톤 연구보고서</span>
+                            <span class="font-bold">30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 31: Hardcover Back Cover -->
+                <div id="p4-raw-p31">
+                    <div class="p4-page page-right p4-cover-hard text-center flex flex-col justify-between items-center h-full" data-page="31">
                         <div class="p4-cover-gold-border"></div>
                         <div class="space-y-2 pt-6 z-10">
                             <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono text-[10.5px] font-bold tracking-widest uppercase">
@@ -2824,6 +3213,7 @@
                 { id: 'ch6', name: 'Ch.06' },
                 { id: 'ch7', name: 'Ch.07' },
                 { id: 'ch8', name: 'Ch.08' },
+                { id: 'ch9', name: 'Ch.09' },
                 { id: 'p4-book-section', name: '3D Book' },
                 { id: 'appendix', name: 'App.' }
             ];
@@ -2868,14 +3258,15 @@
         })();
 
                                 // ========================================================
-        // 3D FLIPBOOK ENGINE CONTROLLER (EXPANDED 30-PAGE EDITION)
+        // 3D FLIPBOOK ENGINE CONTROLLER (EXPANDED 32-PAGE EDITION)
         // ========================================================
         window.p4FlipEngine = (function() {
-            const TOTAL_PAGES = 30; // 0 to 29
-            const LAST_PAGE = TOTAL_PAGES - 1; // 29
-            const LAST_SPREAD = (TOTAL_PAGES - 2) / 2 + 1; // 15
-            let currentSpread = 0; // 0 to 15 on desktop, or page 0 to 29 on mobile
+            const TOTAL_PAGES = 32; // 0 to 31 (Cover, p.1~p.30, Back Cover)
+            const LAST_PAGE = TOTAL_PAGES - 1; // 31
+            const LAST_SPREAD = (TOTAL_PAGES - 2) / 2 + 1; // 16
+            let currentSpread = 0; // 0 to 16 on desktop, or page 0 to 31 on mobile
             let isAnimating = false;
+            let isVideoModalOpen = false;
             
             const bookcase = document.getElementById('p4-bookcase');
             const spreadView = document.getElementById('p4-spread-view');
@@ -3122,6 +3513,33 @@
                 }
             }
 
+            function openVideoModal() {
+                const modal = document.getElementById('p4-video-modal');
+                const video = document.getElementById('p4-modal-video');
+                if (modal) {
+                    modal.classList.remove('opacity-0', 'pointer-events-none');
+                    modal.classList.add('opacity-100');
+                    isVideoModalOpen = true;
+                    if (video) {
+                        video.currentTime = 0;
+                        video.play().catch(() => {});
+                    }
+                }
+            }
+
+            function closeVideoModal() {
+                const modal = document.getElementById('p4-video-modal');
+                const video = document.getElementById('p4-modal-video');
+                if (modal) {
+                    modal.classList.remove('opacity-100');
+                    modal.classList.add('opacity-0', 'pointer-events-none');
+                    isVideoModalOpen = false;
+                    if (video) {
+                        video.pause();
+                    }
+                }
+            }
+
             function toggleFullscreen() {
                 const section = document.getElementById('p4-book-section');
                 const fsText = document.getElementById('fs-text');
@@ -3179,9 +3597,17 @@
 
                 window.addEventListener('keydown', function(e) {
                     if (e.key === 'Escape') {
+                        if (isVideoModalOpen) {
+                            closeVideoModal();
+                            return;
+                        }
                         closeLightbox();
                         return;
                     }
+                    if (isVideoModalOpen) {
+                        return; // PAUSE flipbook arrow keys while video modal is open!
+                    }
+
                     const section = document.getElementById('p4-book-section');
                     if (!section) return;
                     const rect = section.getBoundingClientRect();
@@ -3237,6 +3663,8 @@
                 goToPage,
                 openLightbox,
                 closeLightbox,
+                openVideoModal,
+                closeVideoModal,
                 toggleFullscreen
             };
         })();
