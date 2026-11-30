@@ -46,12 +46,35 @@
         </div>
     </header>
 
+    <!-- Sticky Table of Contents Sub-bar for Fast Navigation -->
+    <nav aria-label="강의 목차 바로가기" class="sticky top-16 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md shadow-xs py-2 px-4 sm:px-6">
+        <div class="mx-auto max-w-6xl flex items-center justify-between gap-3 overflow-x-auto no-scrollbar text-xs font-medium text-slate-600">
+            <span class="font-bold text-slate-800 whitespace-nowrap flex items-center gap-1.5 pr-2 border-r border-slate-200">
+                <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+                <span>주제 바로가기</span>
+            </span>
+            <div class="flex items-center gap-1 whitespace-nowrap">
+                <a href="#materials" class="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">공식 교재</a>
+                <span class="text-slate-300">·</span>
+                <a href="#ai-genai" class="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">1. AI 이해</a>
+                <a href="#prompt-engineering" class="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">2. 프롬프트</a>
+                <a href="#ai-tools" class="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">3. 생성형 AI 도구</a>
+                <a href="#notebooklm" class="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">4. NotebookLM</a>
+                <a href="#report-generation" class="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">5. 보고서 작성</a>
+                <a href="#research-analysis" class="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">6. 심층 리서치</a>
+                <a href="#data-analysis" class="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">7. 데이터 분석</a>
+                <a href="#image-video" class="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">8. 이미지·영상</a>
+                <a href="#bgm-generation" class="rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">9. 배경음악</a>
+            </div>
+        </div>
+    </nav>
+
     <main class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
 
         <!-- ======================================================== -->
         <!-- 1. PROFESSOR'S OFFICIAL COURSE MATERIALS (공식 강의자료)     -->
         <!-- ======================================================== -->
-        <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 space-y-6">
+        <section id="materials" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 space-y-6">
             <div class="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-end">
                 <div>
                     <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">OFFICIAL COURSE MATERIALS</span>
@@ -163,7 +186,7 @@
         <section class="space-y-8">
 
             <!-- 1. AI와 생성형 AI -->
-            <article id="ai-genai" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+            <article id="ai-genai" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 01</span>
@@ -217,7 +240,7 @@
             </article>
 
             <!-- 2. 프롬프트 엔지니어링 -->
-            <article id="prompt-engineering" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+            <article id="prompt-engineering" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 02</span>
@@ -275,7 +298,7 @@
             </article>
 
             <!-- 3. 생성형 AI 도구 -->
-            <article id="ai-tools" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+            <article id="ai-tools" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 03</span>
@@ -333,7 +356,7 @@
             </article>
 
             <!-- 4. NotebookLM -->
-            <article id="notebooklm" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+            <article id="notebooklm" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 04</span>
@@ -381,7 +404,7 @@
             </article>
 
             <!-- 5. 보고서 작성 -->
-            <article id="report-generation" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+            <article id="report-generation" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 05</span>
@@ -434,7 +457,7 @@
             </article>
 
             <!-- 6. 자료 조사 및 분석 -->
-            <article id="research-analysis" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+            <article id="research-analysis" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 06</span>
@@ -479,7 +502,7 @@
             </article>
 
             <!-- 7. 데이터 분석 -->
-            <article id="data-analysis" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+            <article id="data-analysis" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 07</span>
@@ -533,7 +556,7 @@
             </article>
 
             <!-- 8. 이미지·영상 제작 -->
-            <article id="image-video" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+            <article id="image-video" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 08</span>
@@ -591,7 +614,7 @@
             </article>
 
             <!-- 9. 배경음악 제작 -->
-            <article id="bgm-generation" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+            <article id="bgm-generation" class="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="rounded-md bg-blue-100 text-blue-800 px-2.5 py-1 text-xs font-bold font-mono">TOPIC 09</span>

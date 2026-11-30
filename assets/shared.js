@@ -7,40 +7,23 @@
 (function () {
     'use strict';
 
-    // 1. 개편된 4개 그룹 네비게이션 구조 정의 (홈 | 강의 내용 | 실습 결과 | 기말 과제 | 음악 ON/OFF)
+    // 1. 간결하고 직관적인 메뉴 구조 (홈 | 강의 내용 | 실습 결과 | 기말 과제 | 음악 ON/OFF)
     const NAV_CONFIG = {
         singlesLeft: [
-            { id: 'home', href: 'index.html', label: '홈', subtitle: '소개 & 전체 요약' }
+            { id: 'home', href: 'index.html', label: '홈' },
+            { id: 'notes', href: 'notes.html', label: '강의 내용' }
         ],
         groups: [
-            {
-                id: 'lecture-notes',
-                label: '강의 내용',
-                badge: '9개 주제',
-                allHref: 'notes.html',
-                childIds: ['notes', 'ai-genai', 'prompt-engineering', 'ai-tools', 'notebooklm', 'report-generation', 'research-analysis', 'data-analysis', 'image-video', 'bgm-generation'],
-                items: [
-                    { id: 'ai-genai', href: 'notes.html#ai-genai', label: '1. AI와 생성형 AI', desc: 'AI 발전사, 분류와 생성, 비즈니스 도입 원칙', icon: '🧠' },
-                    { id: 'prompt-engineering', href: 'notes.html#prompt-engineering', label: '2. 프롬프트 엔지니어링', desc: '명확성, 역할, Few-shot, Chain-of-Thought', icon: '💬' },
-                    { id: 'ai-tools', href: 'notes.html#ai-tools', label: '3. 생성형 AI 도구', desc: 'Text·Image·Music·Video 모달리티별 비교', icon: '🛠️' },
-                    { id: 'notebooklm', href: 'notes.html#notebooklm', label: '4. NotebookLM', desc: '소스 기반 연구조교, Grounded 환각 방지', icon: '📓' },
-                    { id: 'report-generation', href: 'notes.html#report-generation', label: '5. 보고서 작성', desc: '보고서 7대 구성요소, LLM 협업 문서화', icon: '📑' },
-                    { id: 'research-analysis', href: 'notes.html#research-analysis', label: '6. 자료 조사 및 분석', desc: '목표 수립, 계획, 멀티스텝 리서치 루프', icon: '🔍' },
-                    { id: 'data-analysis', href: 'notes.html#data-analysis', label: '7. 데이터 분석', desc: '데이터 정제, 탐색적 분석, 차트 시각화', icon: '📊' },
-                    { id: 'image-video', href: 'notes.html#image-video', label: '8. 이미지·영상 제작', desc: '카드뉴스, 캐릭터 시트, 키프레임 연속성', icon: '🎨' },
-                    { id: 'bgm-generation', href: 'notes.html#bgm-generation', label: '9. 배경음악 제작', desc: '비즈니스 음악 프롬프트, 웹 오디오 합성', icon: '🎵' }
-                ]
-            },
             {
                 id: 'ai-practice',
                 label: '실습 결과',
                 badge: '4종 실습',
                 childIds: ['reports', 'agent', 'video', 'ebook-studio'],
                 items: [
-                    { id: 'reports', href: 'reports.html', label: '보고서·발표자료', desc: '글로벌 기업 인사관리 보고서(18,193자) 및 슬라이드', icon: '📄' },
-                    { id: 'agent', href: 'agent.html', label: 'AI 도구 활용', desc: 'Google GEMS 카드뉴스 에디터 & 역질문 프롬프트', icon: '🤖' },
-                    { id: 'video', href: 'video.html', label: '이미지·영상 제작', desc: '캐릭터 시트, 20초 스타벅스컵 연속성, 모션 실습', icon: '🎥' },
-                    { id: 'ebook-studio', href: 'ebook/index.html', label: '전자책 제작', desc: '한국 메모리 반도체 3D Flipbook & 뷰어', icon: '📘' }
+                    { id: 'reports', href: 'reports.html', label: '보고서·발표자료', desc: '글로벌 HR 보고서(18,193자) 및 슬라이드', icon: '📄' },
+                    { id: 'agent', href: 'agent.html', label: 'AI 도구 활용', desc: 'Google GEMS 카드뉴스 & 파이썬 디버깅', icon: '🤖' },
+                    { id: 'video', href: 'video.html', label: '이미지·영상 제작', desc: '캐릭터 시트, 20초 스타벅스컵, 모션', icon: '🎥' },
+                    { id: 'ebook-studio', href: 'ebook/index.html', label: '전자책 제작', desc: '한국 메모리 반도체 3D Flipbook', icon: '📘' }
                 ]
             },
             {
@@ -48,18 +31,28 @@
                 label: '기말 과제',
                 badge: 'PBL 04',
                 highlight: true,
-                childIds: ['p4-overview', 'data', 'p4-report', 'p4-media', 'p4-ebook', 'p4-flipbook', 'p4-downloads'],
+                childIds: ['data', 'p4-report', 'p4-media', 'p4-ebook', 'p4-flipbook', 'p4-downloads'],
                 items: [
-                    { id: 'p4-overview', href: 'data.html#p4-overview', label: '과제 개요', desc: '신선식품 폐기·품절 딜레마 및 연구 과제 설정', icon: '🎯' },
-                    { id: 'data', href: 'data.html#analysis', label: '데이터 분석', desc: '30개 SKU 10,860건 HistGradientBoosting 머신러닝', icon: '📊' },
-                    { id: 'p4-report', href: 'data.html#report', label: '분석보고서', desc: 'Newsvendor 재고 최적화 및 폐기손실 53.1% 절감', icon: '📑' },
-                    { id: 'p4-media', href: 'p4-analysis/media.html', label: '영상 제작', desc: 'P4 콘셉트 모션 영상 및 6종 원본 그래픽', icon: '🎬' },
-                    { id: 'p4-ebook', href: 'p4-analysis/index.html', label: '전자책 (Web & 3D)', desc: '8개 챕터 Web E-book 및 28페이지 3D 책장 넘김', icon: '📖' },
-                    { id: 'p4-downloads', href: 'data.html#deliverables', label: '원본 자료', desc: 'CSV 원본, Python 분석 코드, AI 감사 로그', icon: '💾' }
+                    { id: 'data', href: 'data.html', label: '데이터 분석', desc: '신선식품 머신러닝 예측 & Newsvendor 최적화', icon: '📊' },
+                    { id: 'p4-media', href: 'p4-analysis/media.html', label: '영상 제작', desc: 'P4 AI 콘셉트 영상 및 6종 그래픽', icon: '🎬' },
+                    { id: 'p4-ebook', href: 'p4-analysis/index.html', label: '전자책 (Web & 3D)', desc: '8개 챕터 Web E-book 및 28p 3D Flipbook', icon: '📖' },
+                    { id: 'p4-downloads', href: 'data.html#deliverables', label: '원본 자료', desc: 'CSV 원본, Python 코드, AI 감사 로그', icon: '💾' }
                 ]
             }
         ],
         singlesRight: []
+    };
+
+    // 현재 위치 브레드크럼 매핑
+    const BREADCRUMB_MAP = {
+        'notes': [ { label: '홈', href: 'index.html' }, { label: '강의 내용' } ],
+        'reports': [ { label: '홈', href: 'index.html' }, { label: '실습 결과' }, { label: '보고서·발표자료' } ],
+        'agent': [ { label: '홈', href: 'index.html' }, { label: '실습 결과' }, { label: 'AI 도구 활용' } ],
+        'video': [ { label: '홈', href: 'index.html' }, { label: '실습 결과' }, { label: '이미지·영상 제작' } ],
+        'ebook-studio': [ { label: '홈', href: 'index.html' }, { label: '실습 결과' }, { label: '전자책 제작' } ],
+        'data': [ { label: '홈', href: 'index.html' }, { label: '기말 과제' }, { label: '데이터 분석' } ],
+        'p4-media': [ { label: '홈', href: 'index.html' }, { label: '기말 과제' }, { label: '영상 제작' } ],
+        'p4-ebook': [ { label: '홈', href: 'index.html' }, { label: '기말 과제' }, { label: '전자책 (Web & 3D)' } ]
     };
 
     // 전역 오디오 객체
@@ -251,10 +244,9 @@
                         </svg>
                     </button>
                     <!-- Dropdown Menu -->
-                    <div class="dropdown-menu absolute right-0 mt-2 w-76 max-h-[85vh] overflow-y-auto origin-top-right rounded-2xl border border-slate-200 bg-white p-2 shadow-xl ring-1 ring-slate-950/5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-                        <div class="flex items-center justify-between px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
-                            <span>${group.label} · ${group.badge}</span>
-                            ${group.allHref ? `<a href="${resolveHref(group.allHref)}" class="text-blue-600 hover:text-blue-800 text-[11px] font-medium normal-case">전체 보기 →</a>` : ''}
+                    <div class="dropdown-menu absolute right-0 mt-2 w-64 origin-top-right rounded-2xl border border-slate-200 bg-white p-2 shadow-xl ring-1 ring-slate-950/5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                        <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
+                            ${group.label} · ${group.badge}
                         </div>
                         <div class="space-y-0.5">
                             ${itemsList}
@@ -292,9 +284,8 @@
 
             return `
                 <div class="pt-2.5 mt-2.5 border-t border-slate-100">
-                    <div class="flex items-center justify-between px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                        <span>${group.label} · ${group.badge}</span>
-                        ${group.allHref ? `<a href="${resolveHref(group.allHref)}" class="text-blue-600 text-xs normal-case font-medium">전체 보기 →</a>` : ''}
+                    <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        ${group.label} · ${group.badge}
                     </div>
                     <div class="space-y-1 mt-1">
                         ${items}
@@ -307,7 +298,7 @@
             <nav class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xs">
                 <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
                     <!-- Brand -->
-                    <a href="index.html" class="flex shrink-0 items-center gap-2.5 group">
+                    <a href="${resolveHref('index.html')}" class="flex shrink-0 items-center gap-2.5 group">
                         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-[11px] font-bold tracking-tight text-white shadow-xs group-hover:bg-blue-600 transition-colors">
                             AI
                         </span>
@@ -349,7 +340,13 @@
                         <a href="${resolveHref('index.html')}" class="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium ${
                             activeId === 'home' ? 'bg-slate-900 text-white font-semibold' : 'text-slate-700 hover:bg-slate-100'
                         }">
-                            <span>홈 (포트폴리오 소개)</span>
+                            <span>홈</span>
+                            <span class="text-xs opacity-50">→</span>
+                        </a>
+                        <a href="${resolveHref('notes.html')}" class="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium ${
+                            activeId === 'notes' ? 'bg-slate-900 text-white font-semibold' : 'text-slate-700 hover:bg-slate-100'
+                        }">
+                            <span>강의 내용 (9개 주제)</span>
                             <span class="text-xs opacity-50">→</span>
                         </a>
                         ${mobileGroupsHtml}
@@ -465,13 +462,52 @@
         `;
     }
 
+    function renderBreadcrumb() {
+        const activeId = document.body.dataset.page;
+        if (!activeId || activeId === 'home') return;
+        const crumbs = BREADCRUMB_MAP[activeId];
+        if (!crumbs || crumbs.length === 0) return;
+
+        let container = document.getElementById('site-breadcrumb');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'site-breadcrumb';
+            const nav = document.getElementById('site-nav');
+            if (nav && nav.nextSibling) {
+                nav.parentNode.insertBefore(container, nav.nextSibling);
+            } else if (nav) {
+                nav.parentNode.appendChild(container);
+            }
+        }
+        if (!container) return;
+
+        const crumbsHtml = crumbs.map((crumb, idx) => {
+            const isLast = idx === crumbs.length - 1;
+            if (crumb.href && !isLast) {
+                return `<a href="${resolveHref(crumb.href)}" class="text-slate-500 hover:text-slate-900 transition">${crumb.label}</a>`;
+            }
+            return `<span class="${isLast ? 'font-semibold text-slate-800' : 'text-slate-500'}">${crumb.label}</span>`;
+        }).join('<span class="text-slate-300 mx-1" aria-hidden="true">&gt;</span>');
+
+        container.className = 'border-b border-slate-100 bg-slate-50/70 text-slate-500';
+        container.innerHTML = `
+            <div class="mx-auto max-w-6xl px-4 py-2 sm:px-6 lg:px-8">
+                <nav aria-label="현재 위치" class="flex items-center text-[11px]">
+                    ${crumbsHtml}
+                </nav>
+            </div>
+        `;
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             renderNavigation();
             renderFooter();
+            renderBreadcrumb();
         });
     } else {
         renderNavigation();
         renderFooter();
+        renderBreadcrumb();
     }
 })();

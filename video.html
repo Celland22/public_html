@@ -426,64 +426,7 @@
             </div>
         </section>
 
-        <!-- Section 5: 8-Step Academic Framework Analysis -->
-        <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 space-y-6">
-            <div class="border-b border-slate-100 pb-4">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Methodology &amp; Evaluation · 8-Step Framework</span>
-                <h2 class="mt-1 text-2xl font-extrabold text-slate-900">AI 영상 및 모션 제작 실습 8단계 학술 프레임워크 분석</h2>
-                <p class="mt-1.5 text-sm text-slate-600">체계적인 공학적 설계와 검증 기준을 바탕으로 수행된 영상·모션 실습의 전 과정을 표준 프레임워크로 정리했습니다.</p>
-            </div>
 
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs">
-                    <span class="font-mono text-xs font-bold text-blue-700">01. 실습 목적</span>
-                    <h3 class="mt-1.5 text-sm font-bold text-slate-900">시간차 연속성 통제 및 경량 웹 모션 구현</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600">생성형 비디오 AI의 만성적 결함인 캐릭터 몰핑·소품 왜곡을 통제하는 기법을 수립하고, 대용량 비디오 의존 없이 순수 웹 표준(Canvas/SVG/Web Audio)으로 30초 분량의 학과 홍보 및 물류 모션 인포그래픽을 제작함.</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs">
-                    <span class="font-mono text-xs font-bold text-blue-700">02. 사용 AI 도구 및 원본 자료</span>
-                    <h3 class="mt-1.5 text-sm font-bold text-slate-900">멀티모달 AI 도구군 및 레퍼런스 세트</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600">ChatGPT-4o (키프레임 생성 및 DALL-E 3 제어), Google Flow (상업용 광고 비디오 렌더링), Kling AI (물리적 모션 보간), Claude 3.5 Sonnet (HTML5/SVG 인터랙티브 애니메이션 및 Web Audio 신시사이저 설계), 투명 스타벅스 컵 PNG 및 인물 턴어라운드 시트.</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs">
-                    <span class="font-mono text-xs font-bold text-blue-700">03. 실제 작업 과정</span>
-                    <h3 class="mt-1.5 text-sm font-bold text-slate-900">캐릭터 고정 → 키프레임 9단계 → 비디오 변환 → SVG 모션</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600">인물 기본 시트 생성 → 소품(스타벅스 컵, 토트백) 위치 잠금 → 0초부터 20초까지 9단계 순차 키프레임 생성 → Flow/Kling 투입 및 립싱크 렌더링 → Claude Motion을 통한 6개 씬 인터랙티브 코드 생성 및 사운드 동기화.</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs">
-                    <span class="font-mono text-xs font-bold text-blue-700">04. 핵심 프롬프트 및 통제법</span>
-                    <h3 class="mt-1.5 text-sm font-bold text-slate-900">ABSOLUTE CONTINUITY LOCK 설계</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600"><code class="font-mono text-[11px] text-blue-800">[LOCK 1: Left hand MUST hold Starbucks cup permanently]</code>, <code class="font-mono text-[11px] text-blue-800">[LOCK 2: Only right hand interacts]</code>, <code class="font-mono text-[11px] text-blue-800">[LOCK 3: Use immediate prior verified frame as Primary Anchor]</code> 규칙을 엄격히 적용하여 프레임 간 변형을 원천 차단.</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs">
-                    <span class="font-mono text-xs font-bold text-blue-700">05. 실제 제작 결과물</span>
-                    <h3 class="mt-1.5 text-sm font-bold text-slate-900">4K 키프레임 9종, 광고·오피스·중간고사 비디오, 모션 HTML 4종</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Pretty Face 4K 키프레임 9장, 잭 다니엘스 광고 MP4(10s), 오피스 출입 시퀀스 MP4(20s), 중간고사 종합 영상 MP4, 생명과학과 30초 Motion Effect HTML, P4 로켓프레시 30초 Motion Effect HTML, 택배 라스트마일 HTML, FC 인력계획 플레이어 HTML.</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs">
-                    <span class="font-mono text-xs font-bold text-blue-700">06. 문제점 및 공학적 해결</span>
-                    <h3 class="mt-1.5 text-sm font-bold text-slate-900">손가락 기형 통제 및 브라우저 오디오 재생 정책 극복</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600">AI가 손가락을 6개로 렌더링하던 현상은 왼손에 컵을 쥐여 손가락 노출을 물리적으로 차단해 해결. 브라우저의 Autoplay Policy 차단 문제는 명시적 재생 버튼과 Global Audio Listener (`postMessage`)를 구축하여 비디오 재생 시 BGM 자동 일시정지 및 복원 파이프라인으로 해결.</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs">
-                    <span class="font-mono text-xs font-bold text-blue-700">07. 배운 점 및 한계점</span>
-                    <h3 class="mt-1.5 text-sm font-bold text-slate-900">물리적 앵커링의 중요성과 생성 비디오 모델 간 차이</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600">프롬프트 텍스트만으로는 시각적 연속성을 보장할 수 없으며 고정 소품 레퍼런스와 직전 프레임 승계가 필수적임을 체득. 비디오 AI 간 특성(Flow의 색감·음성 매칭 vs Kling의 물리 모션)을 파악함. 단, 카메라 패닝 시 미세한 배경 디테일 변화는 여전히 사후 보정이 필요함.</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs">
-                    <span class="font-mono text-xs font-bold text-blue-700">08. 원본 산출물 보존 및 다운로드</span>
-                    <h3 class="mt-1.5 text-sm font-bold text-slate-900">검증 가능한 원본 파일 전수 아카이빙</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600">모든 원본 프롬프트 DOCX, 기획서 MD, 렌더링 MP4 비디오, 인터랙티브 HTML 파일 및 압축 패키지(ZIP)를 사이트 내에서 즉시 내려받아 검증할 수 있도록 배치함.</p>
-                </div>
-            </div>
-        </section>
 
         <!-- Section 6: Deliverables & Raw Resource Center -->
         <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 space-y-4">
