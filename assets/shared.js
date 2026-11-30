@@ -18,12 +18,12 @@
                 label: '기말 프로젝트',
                 badge: 'PBL 04',
                 highlight: true,
-                childIds: ['p4-overview', 'data', 'p4-ebook', 'p4-motion', 'p4-downloads'],
+                childIds: ['p4-overview', 'data', 'p4-ebook', 'p4-video', 'p4-motion', 'p4-downloads'],
                 items: [
                     { id: 'p4-overview', href: 'data.html#p4-overview', label: '프로젝트 개요', desc: '신선식품 시간 제약과 비대칭 비용 딜레마', icon: '🎯' },
                     { id: 'data', href: 'data.html#analysis', label: '수요·재고 분석', desc: '쿠팡 PBL 04 머신러닝 & Newsvendor 발주 최적화', icon: '📊' },
                     { id: 'p4-ebook', href: 'p4-analysis/index.html', label: 'P4 E-book 보고서', desc: '8개 챕터 디지털 모노그래프 & PDF 인쇄 지원', icon: '📖' },
-                    { id: 'p4-motion', href: 'video.html#motion-showcase', label: '30초 Motion Effect', desc: '잔잔한 오리지널 BGM 연동 HTML5 모션 플레이어', icon: '🎬' },
+                    { id: 'p4-video', href: 'video.html#p4-ai-video', label: 'P4 AI 콘셉트 영상 & 30s 모션', desc: '신선식품 AI 영상(MP4) 및 인터랙티브 모션 플레이어', icon: '🎬' },
                     { id: 'p4-downloads', href: 'data.html#deliverables', label: '원본 데이터·코드 다운로드', desc: 'CSV 원본, analysis.py, 독립 감사 로그 전수 공개', icon: '💾' }
                 ]
             },
@@ -386,7 +386,7 @@
                             <ul class="space-y-1.5 text-slate-500">
                                 <li><a href="data.html" class="hover:text-blue-600 transition">기말 프로젝트 (쿠팡 PBL 04)</a></li>
                                 <li><a href="p4-analysis/index.html" class="hover:text-blue-600 transition">P4 디지털 연구 E-Book</a></li>
-                                <li><a href="video.html" class="hover:text-blue-600 transition">30초 인터랙티브 Motion Effect</a></li>
+                                <li><a href="video.html#p4-ai-video" class="hover:text-blue-600 transition">P4 AI 콘셉트 영상 &amp; 30초 모션</a></li>
                                 <li><a href="reports.html" class="hover:text-blue-600 transition">문서·발표자료 자동화</a></li>
                                 <li><a href="notes.html" class="hover:text-blue-600 transition">주차별 강의 기록</a></li>
                             </ul>
