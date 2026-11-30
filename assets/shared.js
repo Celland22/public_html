@@ -217,13 +217,13 @@
             const itemsList = group.items.map(child => {
                 const isChildActive = child.id === activeId;
                 return `
-                    <a href="${resolveHref(child.href)}" class="flex items-start gap-2.5 rounded-xl p-2.5 transition-colors ${
-                        isChildActive ? 'bg-blue-50 text-blue-900 font-semibold' : 'hover:bg-slate-50 text-slate-700'
+                    <a href="${resolveHref(child.href)}" class="flex items-start gap-3 rounded-xl p-2.5 transition-colors ${
+                        isChildActive ? 'bg-blue-50/80 text-blue-900 font-semibold' : 'hover:bg-slate-50 text-slate-700'
                     }">
                         <span class="mt-0.5 text-base shrink-0" aria-hidden="true">${child.icon}</span>
-                        <div>
-                            <div class="text-xs font-semibold ${isChildActive ? 'text-blue-700' : 'text-slate-900'}">${child.label}</div>
-                            <div class="text-[11px] text-slate-500 font-normal leading-tight mt-0.5">${child.desc}</div>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-[13px] font-semibold ${isChildActive ? 'text-blue-700' : 'text-slate-900'} leading-snug">${child.label}</div>
+                            <div class="text-[11px] text-slate-500 font-normal leading-relaxed mt-0.5">${child.desc}</div>
                         </div>
                     </a>
                 `;
@@ -243,10 +243,11 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <!-- Dropdown Menu -->
-                    <div class="dropdown-menu absolute right-0 mt-2 w-64 origin-top-right rounded-2xl border border-slate-200 bg-white p-2 shadow-xl ring-1 ring-slate-950/5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-                        <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
-                            ${group.label} · ${group.badge}
+                    <!-- Dropdown Menu (Expanded Width: 320px with invisible hover bridge) -->
+                    <div class="dropdown-menu absolute right-0 mt-2 w-80 origin-top-right rounded-2xl border border-slate-200 bg-white p-2.5 shadow-xl ring-1 ring-slate-950/5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3">
+                        <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1 flex items-center justify-between">
+                            <span>${group.label}</span>
+                            <span class="text-[9px] font-normal text-slate-400 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">${group.badge}</span>
                         </div>
                         <div class="space-y-0.5">
                             ${itemsList}
@@ -364,12 +365,51 @@
             });
         }
 
+        // Desktop Dropdown Click Support & Keyboard Access
+        document.querySelectorAll('[data-dropdown]').forEach(dd => {
+            const dropBtn = dd.querySelector('button');
+            const dropMenu = dd.querySelector('.dropdown-menu');
+            if (dropBtn && dropMenu) {
+                dropBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isShown = !dropMenu.classList.contains('invisible');
+                    // Close others first
+                    document.querySelectorAll('.dropdown-menu').forEach(m => {
+                        m.classList.add('invisible');
+                        m.classList.remove('opacity-100');
+                    });
+                    if (!isShown) {
+                        dropMenu.classList.remove('invisible');
+                        dropMenu.classList.add('opacity-100');
+                        dropBtn.setAttribute('aria-expanded', 'true');
+                    } else {
+                        dropBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
+
+        // Close dropdowns on outside click
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown-menu').forEach(m => {
+                m.classList.add('invisible');
+                m.classList.remove('opacity-100');
+            });
+            document.querySelectorAll('[data-dropdown] button').forEach(b => {
+                b.setAttribute('aria-expanded', 'false');
+            });
+        });
+
         // Accessibility: Close on Escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 if (menu && !menu.classList.contains('hidden')) {
                     menu.classList.add('hidden');
                 }
+                document.querySelectorAll('.dropdown-menu').forEach(m => {
+                    m.classList.add('invisible');
+                    m.classList.remove('opacity-100');
+                });
             }
         });
 

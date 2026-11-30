@@ -248,21 +248,42 @@ Performance, Pre_Score, Post_Score, Satisf_1, Satisf_2, Satisf_3, Social_Score</
         <!-- 3. DOWNLOADS & DELIVERABLES DIRECTORY                     -->
         <!-- ======================================================== -->
         <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 space-y-4">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">PRACTICE DELIVERABLES</span>
-            <h2 class="text-xl font-extrabold text-slate-900">AI 도구 활용 실습 전체 산출물 및 문서 다운로드</h2>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">PRACTICE DELIVERABLES</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">AI 도구 활용 실습 원본 파일 목록</h2>
+                </div>
+                <span class="text-xs text-slate-500">실습에 사용된 프롬프트 지침서 및 데이터셋</span>
+            </div>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 pt-2">
-                <a href="GEMS%20쿠팡/GEMS/PDF%20카드뉴스%20신입생.pdf" download class="hover-lift flex items-center justify-between rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs font-semibold text-blue-800 shadow-xs">
-                    <span>신입생 카드뉴스 PDF</span><span>↓</span>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 pt-1">
+                <a href="GEMS%20쿠팡/GEMS/PDF%20카드뉴스%20신입생.pdf" download class="hover-lift flex items-center justify-between rounded-xl border border-blue-200 bg-blue-50/70 p-3.5 text-xs font-semibold text-blue-900 shadow-xs">
+                    <div>
+                        <span class="block">신입생 카드뉴스</span>
+                        <span class="text-[11px] font-normal text-slate-500">7장 완성본 (PDF)</span>
+                    </div>
+                    <span class="text-blue-700">↓</span>
                 </a>
-                <a href="강의%20내용/Google%20GEMS.docx" download class="hover-lift flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-800 shadow-xs">
-                    <span>GEMS 지침 원본 DOCX</span><span>↓</span>
+                <a href="강의%20내용/Google%20GEMS.docx" download class="hover-lift flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs font-semibold text-slate-800 shadow-xs">
+                    <div>
+                        <span class="block">GEMS 지침서 원본</span>
+                        <span class="text-[11px] font-normal text-slate-500">시스템 프롬프트 (DOCX)</span>
+                    </div>
+                    <span class="text-slate-600">↓</span>
                 </a>
-                <a href="강의%20내용/코드%20작성%20AI.docx" download class="hover-lift flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-800 shadow-xs">
-                    <span>코드 작성 AI DOCX</span><span>↓</span>
+                <a href="강의%20내용/코드%20작성%20AI.docx" download class="hover-lift flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs font-semibold text-slate-800 shadow-xs">
+                    <div>
+                        <span class="block">코드 작성 AI 지침서</span>
+                        <span class="text-[11px] font-normal text-slate-500">디버깅 가이드 (DOCX)</span>
+                    </div>
+                    <span class="text-slate-600">↓</span>
                 </a>
-                <a href="코드%20AI/unified_statistics_data.csv" download class="hover-lift flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-800 shadow-xs">
-                    <span>통계 데이터 CSV</span><span>↓</span>
+                <a href="코드%20AI/unified_statistics_data.csv" download class="hover-lift flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs font-semibold text-slate-800 shadow-xs">
+                    <div>
+                        <span class="block">통계 데이터셋</span>
+                        <span class="text-[11px] font-normal text-slate-500">실습 데이터 (CSV)</span>
+                    </div>
+                    <span class="text-slate-600">↓</span>
                 </a>
             </div>
         </section>

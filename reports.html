@@ -41,7 +41,7 @@
         <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 space-y-6">
             <div class="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-end">
                 <div>
-                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">1단계 · 문서 제목 및 작성자</span>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">RESEARCH REPORT · 학술 보고서</span>
                     <h2 class="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
                         2026 글로벌 기업 인사관리 심층 분석 보고서
                     </h2>
@@ -52,15 +52,18 @@
                 </div>
             </div>
 
-            <!-- 2단계: 작성 목적 -->
-            <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 text-xs sm:text-sm leading-relaxed text-slate-600">
-                <span class="font-bold text-slate-900 block mb-1">2단계 · 작성 목적 및 배경</span>
+            <!-- 작성 배경 및 목적 -->
+            <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-5 text-xs sm:text-sm leading-relaxed text-slate-600">
+                <strong class="text-slate-900 block mb-1.5 font-semibold text-sm">작성 배경 및 연구 목적</strong>
                 수업 과제로 직접 작성한 총 18,193자(공백 포함) 분량의 학술·경영 심층 분석 보고서입니다. 2026년 글로벌 거시 환경 변화와 에이전틱 AI 확산, 스킬 기반 채용으로의 전환, 데이터 기반 상시 성과 보상 및 AI 윤리(GDPR, HIPAA) 가이드라인을 준수하는 엔터프라이즈 인사 전략을 수립하고, 찬반 대조(Devil's Advocate) 분석을 거쳐 Human-in-the-Loop 하이브리드 결론을 도출했습니다.
             </div>
 
-            <!-- 3단계: 주요 내용 (6개 챕터 구성) -->
+            <!-- 주요 내용: 6개 챕터 목차 구조 -->
             <div class="space-y-3">
-                <span class="font-bold text-slate-900 text-xs sm:text-sm block">3단계 · 주요 내용 (6개 챕터 상세 구조)</span>
+                <div class="flex items-center justify-between">
+                    <strong class="text-slate-900 text-xs sm:text-sm font-semibold">보고서 구성 및 6개 챕터 핵심 요약</strong>
+                    <span class="text-xs text-slate-400">총 6개 챕터 체계</span>
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs text-slate-700">
                     <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-2">
                         <span class="font-mono text-[11px] font-bold text-blue-700">CHAPTER I · 서론</span>
@@ -112,42 +115,41 @@
                 </div>
             </div>
 
-            <!-- 4단계: 본문 미리보기 (Excerpt Preview) -->
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
-                <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
-                    <div class="flex items-center gap-2">
-                        <span class="rounded bg-blue-100 px-2 py-0.5 font-mono text-[11px] font-bold text-blue-800">4단계 · 본문 미리보기</span>
-                        <span class="text-xs font-semibold text-slate-800">보고서 서론 및 분석 방법론 발췌 (총 18,193자 원본 발췌)</span>
-                    </div>
-                    <span class="text-[11px] text-slate-400">DOCX Preview</span>
-                </div>
-                <div class="max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white p-4 font-mono text-xs leading-relaxed text-slate-700 shadow-inner space-y-3">
-                    <p class="font-bold text-slate-900 font-sans">I. 서론 (Introduction) — 1.1 보고서의 배경 및 목적 (2026년 비즈니스 환경과 HR의 위상 변화)</p>
+            <!-- 본문 미리보기 (접을 수 있는 가독성 중심 리더) -->
+            <details class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 group" open>
+                <summary class="flex cursor-pointer items-center justify-between text-xs font-semibold text-slate-800 focus:outline-none">
+                    <span class="flex items-center gap-2">
+                        <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+                        <span class="text-sm font-bold text-slate-900">보고서 본문 서론 및 방법론 발췌 (18,193자 원본 중 핵심 부분)</span>
+                    </span>
+                    <span class="text-xs text-blue-700 group-open:hidden">펼쳐보기 ↓</span>
+                    <span class="text-xs text-slate-400 hidden group-open:inline">접기 ↑</span>
+                </summary>
+                <div class="mt-4 pt-3 border-t border-slate-200/80 max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 text-xs sm:text-[13px] leading-relaxed text-slate-700 shadow-inner space-y-3 font-sans">
+                    <p class="font-bold text-slate-900 text-sm">I. 서론 (Introduction) — 1.1 보고서의 배경 및 목적 (2026년 비즈니스 환경과 HR의 위상 변화)</p>
                     <p>
                         2026년 글로벌 기업 환경은 급격한 지정학적 불확실성, 에이전틱 AI(Agentic AI)의 전사적 확산, 그리고 원격·하이브리드 근무의 제도적 안착이라는 복합적인 변곡점에 직면해 있다. 과거 전통적인 인사관리(HRM)가 급여 지급, 근태 관리, 노무 규정 준수 등 관리적·운영적 기능에 집중했다면, 현대의 HR은 기업의 전략적 생존과 직결된 핵심 가치 창출 동력으로 재정의되고 있다.
                     </p>
-                    <p class="font-bold text-slate-900 font-sans">1.2 글로벌 경영 컨설팅 관점의 분석 방법론 (정량·정성 교차 검증)</p>
+                    <p class="font-bold text-slate-900 text-sm">1.2 글로벌 경영 컨설팅 관점의 분석 방법론 (정량·정성 교차 검증)</p>
                     <p>
                         본 보고서는 글로벌 컨설팅 펌의 엄밀한 방법론을 준용하여 정량적 데이터(Quantitative Data)와 정성적 프레임워크(Qualitative Framework)를 교차 검증한다. Gartner, Deloitte, Forbes, NACE, World Economic Forum(WEF) 등 세계적 연구기관의 최신 2026 리포트를 1차 자료로 활용하며, 수치적 추정치와 산업계 모범 사례(Best Practices)를 다각도로 대조한다.
                     </p>
-                    <p class="font-bold text-slate-900 font-sans">1.3 프라이버시 및 윤리 준수 원칙 (GDPR, HIPAA 가이드라인 적용)</p>
+                    <p class="font-bold text-slate-900 text-sm">1.3 프라이버시 및 윤리 준수 원칙 (GDPR, HIPAA 가이드라인 적용)</p>
                     <p>
                         인사 데이터는 근로자의 민감한 개인정보를 포함하므로 유럽 일반개인정보보호법(GDPR Article 22: 자동화된 의사결정 제한) 및 미국 의료정보보호법(HIPAA)의 정신을 엄격히 준수한다. 직원의 동의 없는 무단 데이터 수집과 자의적 알고리즘 평가를 배제하고, 설명 가능한 AI(XAI)와 인간 감독(Human-in-the-Loop) 원칙을 모든 프로세스의 전제 조건으로 설정한다.
                     </p>
                 </div>
-            </div>
+            </details>
 
-            <!-- 5단계: 원본 다운로드 -->
+            <!-- 대표 원본 파일 다운로드 -->
             <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/50 p-4 text-xs">
                 <div class="space-y-0.5">
-                    <div class="flex items-center gap-1.5">
-                        <span class="rounded bg-blue-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">5단계</span>
-                        <span class="font-bold text-slate-900">2026 글로벌 기업 인사관리 심층 분석 보고서 원본 파일</span>
-                    </div>
+                    <span class="font-bold text-slate-900 text-sm">2026 글로벌 기업 인사관리 심층 분석 보고서 원본</span>
                     <p class="text-slate-500">실제 작성된 워드 문서 원본 (총 18,193자, 표 및 각주 포함)</p>
                 </div>
-                <a href="강의%20내용/2026%20글로벌%20기업%20인사관리%20심층%20분석%20보고서%20(1).docx" download class="rounded-xl bg-blue-700 px-3.5 py-2 text-white font-semibold hover:bg-blue-800 transition shadow-xs">
-                    보고서 원본 DOCX 다운로드 ↓
+                <a href="강의%20내용/2026%20글로벌%20기업%20인사관리%20심층%20분석%20보고서%20(1).docx" download class="rounded-xl bg-blue-700 px-4 py-2.5 text-white font-semibold hover:bg-blue-800 transition shadow-xs inline-flex items-center gap-1.5">
+                    <span>원본 DOCX 다운로드</span>
+                    <span>↓</span>
                 </a>
             </div>
         </section>
@@ -309,36 +311,44 @@
         </section>
 
         <!-- ======================================================== -->
-        <!-- 5. DELIVERABLES ARCHIVE                                   -->
+        <!-- 5. SUPPLEMENTARY DELIVERABLES ARCHIVE                     -->
         <!-- ======================================================== -->
         <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 space-y-4">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">DELIVERABLES DIRECTORY</span>
-            <h2 class="text-xl font-extrabold text-slate-900">문서·발표자료 실습 산출물 전체 다운로드</h2>
-            <p class="text-xs text-slate-500">실습을 통해 생성하고 저장소에 보존된 실제 파일 목록입니다.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">SUPPLEMENTARY DELIVERABLES</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">중간과제 및 기타 발표자료 실습 파일</h2>
+                </div>
+                <span class="text-xs text-slate-500">수업 중 제작된 발표 슬라이드 및 실습 보고서</span>
+            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
-                <a href="강의%20내용/2026%20글로벌%20기업%20인사관리%20심층%20분석%20보고서%20(1).docx" download class="hover-lift flex items-center justify-between p-4 rounded-xl border border-blue-200 bg-blue-50/50 text-xs font-semibold text-slate-900 shadow-xs">
-                    <span>글로벌 HR 보고서 (18,193자 DOCX)</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+                <a href="중간과제/20213528_중간고사_발표자료.pptx" download class="hover-lift flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 shadow-xs">
+                    <div>
+                        <span class="block">중간과제 발표자료</span>
+                        <span class="text-[11px] font-normal text-slate-500">25P 슬라이드 (PPTX)</span>
+                    </div>
                     <span class="text-blue-600">↓</span>
                 </a>
-                <a href="Claude%20엑셀/기업실적_콤보차트.xlsx" download class="hover-lift flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 shadow-xs">
-                    <span>기업실적 이중축 콤보차트 (XLSX)</span>
+                <a href="중간과제/20213528_중간고사_보고서.docx" download class="hover-lift flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 shadow-xs">
+                    <div>
+                        <span class="block">중간과제 보고서</span>
+                        <span class="text-[11px] font-normal text-slate-500">10P 중간보고서 (DOCX)</span>
+                    </div>
                     <span class="text-blue-600">↓</span>
                 </a>
-                <a href="중간과제/20213528_중간고사_발표자료.pptx" download class="hover-lift flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 shadow-xs">
-                    <span>중간과제 발표 슬라이드 (25P PPTX)</span>
+                <a href="발표자료%20생성/폐_미생물군집의_유지와_질환.pptx" download class="hover-lift flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 shadow-xs">
+                    <div>
+                        <span class="block">폐 미생물군집 슬라이드</span>
+                        <span class="text-[11px] font-normal text-slate-500">생명과학 연계 (PPTX)</span>
+                    </div>
                     <span class="text-blue-600">↓</span>
                 </a>
-                <a href="중간과제/20213528_중간고사_보고서.docx" download class="hover-lift flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 shadow-xs">
-                    <span>중간과제 보고서 (10P DOCX)</span>
-                    <span class="text-blue-600">↓</span>
-                </a>
-                <a href="발표자료%20생성/폐_미생물군집의_유지와_질환.pptx" download class="hover-lift flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 shadow-xs">
-                    <span>폐 미생물군집 슬라이드 (PPTX)</span>
-                    <span class="text-blue-600">↓</span>
-                </a>
-                <a href="보고서%20생성/신선식품_재고발주_분석보고서.hwpx" download class="hover-lift flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 shadow-xs">
-                    <span>신선식품 분석보고서 (HWPX)</span>
+                <a href="보고서%20생성/신선식품_재고발주_분석보고서.hwpx" download class="hover-lift flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 shadow-xs">
+                    <div>
+                        <span class="block">신선식품 분석보고서</span>
+                        <span class="text-[11px] font-normal text-slate-500">표준 양식 (HWPX)</span>
+                    </div>
                     <span class="text-blue-600">↓</span>
                 </a>
             </div>
