@@ -31,12 +31,14 @@
                 label: '기말 과제',
                 badge: 'PBL 04',
                 highlight: true,
-                childIds: ['data', 'p4-report', 'p4-media', 'p4-ebook', 'p4-flipbook', 'p4-downloads'],
+                childIds: ['p4-overview', 'data', 'p4-report', 'p4-media', 'p4-ebook', 'p4-downloads'],
                 items: [
-                    { id: 'data', href: 'data.html', label: '데이터 분석', desc: '신선식품 머신러닝 예측 & Newsvendor 최적화', icon: '📊' },
-                    { id: 'p4-media', href: 'p4-analysis/media.html', label: '영상 제작', desc: 'P4 AI 콘셉트 영상 및 6종 그래픽', icon: '🎬' },
-                    { id: 'p4-ebook', href: 'p4-analysis/index.html', label: '전자책 (Web & 3D)', desc: '8개 챕터 Web E-book 및 28p 3D Flipbook', icon: '📖' },
-                    { id: 'p4-downloads', href: 'data.html#deliverables', label: '원본 자료', desc: 'CSV 원본, Python 코드, AI 감사 로그', icon: '💾' }
+                    { id: 'p4-overview', href: 'data.html#p4-overview', label: '과제 개요', desc: '신선식품 폐기·품절 문제 정의 및 핵심 성과', icon: '🎯' },
+                    { id: 'data', href: 'data.html#analysis', label: '데이터 분석', desc: '머신러닝 예측 비교 및 분석 그래프 7종', icon: '📊' },
+                    { id: 'p4-report', href: 'data.html#report', label: '분석보고서', desc: 'Newsvendor 백테스트 및 최종 보고서', icon: '📄' },
+                    { id: 'p4-media', href: 'p4-analysis/media.html', label: '영상 제작', desc: 'P4 AI 콘셉트 영상 및 제작 이미지', icon: '🎬' },
+                    { id: 'p4-ebook', href: 'p4-analysis/index.html', label: '전자책', desc: '웹에서 읽기 · 책으로 읽기 (3D Flipbook)', icon: '📖' },
+                    { id: 'p4-downloads', href: 'data.html#deliverables', label: '원본 자료', desc: '데이터 CSV, 파이썬 코드, 보고서 원문', icon: '💾' }
                 ]
             }
         ],
@@ -50,9 +52,9 @@
         'agent': [ { label: '홈', href: 'index.html' }, { label: '실습 결과' }, { label: 'AI 도구 활용' } ],
         'video': [ { label: '홈', href: 'index.html' }, { label: '실습 결과' }, { label: '이미지·영상 제작' } ],
         'ebook-studio': [ { label: '홈', href: 'index.html' }, { label: '실습 결과' }, { label: '전자책 제작' } ],
-        'data': [ { label: '홈', href: 'index.html' }, { label: '기말 과제' }, { label: '데이터 분석' } ],
-        'p4-media': [ { label: '홈', href: 'index.html' }, { label: '기말 과제' }, { label: '영상 제작' } ],
-        'p4-ebook': [ { label: '홈', href: 'index.html' }, { label: '기말 과제' }, { label: '전자책 (Web & 3D)' } ]
+        'data': [ { label: '홈', href: 'index.html' }, { label: '기말 과제', href: 'data.html#p4-overview' }, { label: '과제 개요 · 데이터 분석' } ],
+        'p4-media': [ { label: '홈', href: 'index.html' }, { label: '기말 과제', href: 'data.html#p4-overview' }, { label: '영상 제작' } ],
+        'p4-ebook': [ { label: '홈', href: 'index.html' }, { label: '기말 과제', href: 'data.html#p4-overview' }, { label: '전자책' } ]
     };
 
     // 전역 오디오 객체
@@ -295,8 +297,9 @@
             `;
         }).join('');
 
+        navContainer.className = 'sticky top-0 z-50 no-print';
         navContainer.innerHTML = `
-            <nav class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xs">
+            <nav class="border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xs">
                 <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 sm:gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
                     <!-- Brand -->
                     <a href="${resolveHref('index.html')}" class="flex min-w-0 items-center gap-2 sm:gap-2.5 group">
@@ -437,7 +440,7 @@
         if (!footerContainer) return;
 
         footerContainer.innerHTML = `
-            <footer class="border-t border-slate-200/80 bg-white py-12 text-xs text-slate-600">
+            <footer class="border-t border-slate-200/80 bg-white py-12 text-xs text-slate-600 no-print">
                 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
                         <div class="md:col-span-4 space-y-3">
@@ -484,7 +487,7 @@
                                 <li><a href="${resolveHref('data.html#analysis')}" class="hover:text-blue-600 transition">데이터 분석</a></li>
                                 <li><a href="${resolveHref('data.html#report')}" class="hover:text-blue-600 transition">분석보고서</a></li>
                                 <li><a href="${resolveHref('p4-analysis/media.html')}" class="hover:text-blue-600 transition">영상 제작</a></li>
-                                <li><a href="${resolveHref('p4-analysis/index.html')}" class="hover:text-blue-600 transition">전자책 (Web & 3D)</a></li>
+                                <li><a href="${resolveHref('p4-analysis/index.html')}" class="hover:text-blue-600 transition">전자책</a></li>
                                 <li><a href="${resolveHref('data.html#deliverables')}" class="hover:text-blue-600 transition">원본 자료</a></li>
                             </ul>
                             <div class="pt-2 flex flex-wrap gap-2 text-[11px]">
@@ -529,7 +532,7 @@
             return `<span class="${isLast ? 'font-semibold text-slate-800' : 'text-slate-500'}">${crumb.label}</span>`;
         }).join('<span class="text-slate-300 mx-1" aria-hidden="true">&gt;</span>');
 
-        container.className = 'border-b border-slate-100 bg-slate-50/70 text-slate-500';
+        container.className = 'border-b border-slate-100 bg-slate-50/70 text-slate-500 no-print';
         container.innerHTML = `
             <div class="mx-auto max-w-6xl px-4 py-2 sm:px-6 lg:px-8">
                 <nav aria-label="현재 위치" class="flex items-center text-[11px]">
@@ -539,15 +542,88 @@
         `;
     }
 
+    function renderP4Subnav() {
+        const activeId = document.body.dataset.page;
+        if (!['data', 'p4-media', 'p4-ebook'].includes(activeId)) return;
+
+        const P4_ITEMS = [
+            { key: 'p4-overview', label: '과제 개요', href: 'data.html#p4-overview' },
+            { key: 'analysis', label: '데이터 분석', href: 'data.html#analysis' },
+            { key: 'report', label: '분석보고서', href: 'data.html#report' },
+            { key: 'p4-media', label: '영상 제작', href: 'p4-analysis/media.html' },
+            { key: 'p4-ebook', label: '전자책', href: 'p4-analysis/index.html' },
+            { key: 'deliverables', label: '원본 자료', href: 'data.html#deliverables' }
+        ];
+
+        function getActiveKey() {
+            if (activeId === 'p4-media') return 'p4-media';
+            if (activeId === 'p4-ebook') return 'p4-ebook';
+            const h = (window.location.hash || '').replace('#', '');
+            if (['p4-overview', 'analysis', 'report', 'deliverables'].includes(h)) return h;
+            return 'p4-overview';
+        }
+
+        let container = document.getElementById('site-p4-subnav');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'site-p4-subnav';
+            const anchor = document.getElementById('site-breadcrumb') || document.getElementById('site-nav');
+            if (anchor && anchor.nextSibling) {
+                anchor.parentNode.insertBefore(container, anchor.nextSibling);
+            } else if (anchor) {
+                anchor.parentNode.appendChild(container);
+            }
+        }
+        if (!container) return;
+
+        function paint() {
+            const currentKey = getActiveKey();
+            const linksHtml = P4_ITEMS.map(item => {
+                const isActive = item.key === currentKey;
+                return `
+                    <a href="${resolveHref(item.href)}" data-p4-key="${item.key}" class="p4-subnav-link whitespace-nowrap text-center rounded-lg px-2.5 py-1.5 text-[11px] sm:text-xs font-medium transition ${
+                        isActive
+                            ? 'bg-blue-700 text-white font-semibold shadow-xs'
+                            : 'bg-white border border-slate-200/90 text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                    }">
+                        ${item.label}
+                    </a>
+                `;
+            }).join('');
+
+            container.className = 'border-b border-blue-100 bg-blue-50/50 no-print';
+            container.innerHTML = `
+                <div class="mx-auto max-w-6xl px-4 py-2 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <span class="text-[11px] font-bold text-blue-900 tracking-tight whitespace-nowrap flex items-center gap-1.5">
+                            <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+                            <span>기말 과제 (PBL 04)</span>
+                        </span>
+                        <nav aria-label="기말 과제 이동 메뉴" class="grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center gap-1.5">
+                            ${linksHtml}
+                        </nav>
+                    </div>
+                </div>
+            `;
+        }
+
+        paint();
+        if (activeId === 'data') {
+            window.addEventListener('hashchange', paint);
+        }
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             renderNavigation();
             renderFooter();
             renderBreadcrumb();
+            renderP4Subnav();
         });
     } else {
         renderNavigation();
         renderFooter();
         renderBreadcrumb();
+        renderP4Subnav();
     }
 })();
