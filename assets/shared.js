@@ -297,37 +297,37 @@
 
         navContainer.innerHTML = `
             <nav class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xs">
-                <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
+                <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 sm:gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
                     <!-- Brand -->
-                    <a href="${resolveHref('index.html')}" class="flex shrink-0 items-center gap-2.5 group">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-[11px] font-bold tracking-tight text-white shadow-xs group-hover:bg-blue-600 transition-colors">
+                    <a href="${resolveHref('index.html')}" class="flex min-w-0 items-center gap-2 sm:gap-2.5 group">
+                        <span class="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-[11px] font-bold tracking-tight text-white shadow-xs group-hover:bg-blue-600 transition-colors">
                             AI
                         </span>
-                        <div class="leading-tight">
+                        <div class="min-w-0 leading-tight">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-sm font-bold text-slate-900 tracking-tight">AI SMARTWORK</span>
-                                <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200/80">2026-2</span>
+                                <span class="text-[13px] sm:text-sm font-bold text-slate-900 tracking-tight truncate">AI SMARTWORK</span>
+                                <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200/80 shrink-0">2026-2</span>
                             </div>
-                            <span class="block text-[11px] font-normal text-slate-500">생명과학 · 경영학 | 20213528 이종건</span>
+                            <span class="block text-[10px] sm:text-[11px] font-normal text-slate-500 truncate">생명과학 · 경영학 | 20213528 이종건</span>
                         </div>
                     </a>
 
                     <!-- Desktop Menu -->
-                    <div class="hidden items-center gap-1.5 lg:flex">
+                    <div class="hidden items-center gap-1.5 lg:flex shrink-0">
                         ${leftSinglesHtml}
                         ${groupsHtml}
                         ${rightSinglesHtml}
                     </div>
 
                     <!-- Right Area: Global Music Button & Mobile Hamburger -->
-                    <div class="flex items-center gap-2">
+                    <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
                         <!-- 전역 배경음악 토글 버튼 (PC & 모바일 공통) -->
-                        <button type="button" class="global-bgm-toggle-btn inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 transition active:scale-95 focus:outline-none focus:ring-2 focus:ring-slate-900" aria-label="배경음악 토글" aria-pressed="false" title="배경음악 켜기/끄기">
+                        <button type="button" class="global-bgm-toggle-btn inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-slate-200 bg-white px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 transition active:scale-95 focus:outline-none focus:ring-2 focus:ring-slate-900" aria-label="배경음악 토글" aria-pressed="false" title="배경음악 켜기/끄기">
                             <span aria-hidden="true">🔇</span>
                             <span>음악 OFF</span>
                         </button>
 
-                        <button id="mobile-menu-btn" type="button" aria-label="모바일 메뉴 열기" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50 lg:hidden focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button id="mobile-menu-btn" type="button" aria-label="모바일 메뉴 열기" class="inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1.5 sm:p-2 text-slate-700 hover:bg-slate-50 lg:hidden focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                             </svg>

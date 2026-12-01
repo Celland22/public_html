@@ -406,26 +406,105 @@
             </div>
         </section>
 
-        <!-- Section 3: High-Resolution Analysis Figures -->
+        <!-- Section 3: High-Resolution Analysis Figures (7 Figures with Zoom Lightbox) -->
         <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 space-y-6">
             <div class="border-b border-slate-100 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Visual Evidence · 7 Figures</span>
-                    <h2 class="mt-1 text-2xl font-extrabold text-slate-900">Python 정밀 분석 그래프 갤러리</h2>
+                    <h2 class="mt-1 text-2xl font-extrabold text-slate-900">Python 정밀 분석 그래프 갤러리 (7종)</h2>
+                    <p class="text-xs text-slate-500 mt-1">모든 그래프는 Python 3.11 환경에서 3,000px 이상의 초고해상도로 렌더링되었습니다. 이미지를 클릭하시면 원본 크기로 선명하게 확대됩니다.</p>
                 </div>
-                <a href="p4-analysis/index.html#figures" class="text-xs font-semibold text-blue-600 hover:text-blue-500">
-                    전체 그래프 Ebook에서 보기 ↗
-                </a>
+                <div class="flex items-center gap-2">
+                    <span class="rounded-lg bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-semibold text-blue-700">🔍 클릭 시 원본 확대</span>
+                    <a href="p4-analysis/index.html#figures" class="text-xs font-semibold text-blue-600 hover:text-blue-500 hidden sm:inline">
+                        E-book에서 보기 ↗
+                    </a>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 shadow-xs">
-                    <span class="text-xs font-bold text-slate-600">Fig 1 · 2026년 6월 일별 실제 수요 vs 모델별 예측 궤적</span>
-                    <img src="p4-analysis/outputs/figures/5_actual_vs_predicted_demand.png" alt="실제 수요 vs 예측 궤적" class="mt-3 rounded-xl border border-slate-200 bg-white shadow-xs">
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Fig 1: Category Waste & Stockout Rates -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs hover-lift">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-slate-200/80">
+                        <span class="text-sm font-bold text-slate-900">Fig 1 · 카테고리별 폐기율 및 품절률 비교 (10,860건 전체)</span>
+                        <span class="text-[11px] text-slate-500 font-medium">🔍 클릭 시 원본 확대</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">유통기한 제약이 짧은 수산(11.95%)·채소(10.94%)·정육(10.77%)의 폐기율 및 간편식(4.83%) 품절률 현황입니다.</p>
+                    <div class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs cursor-zoom-in group">
+                        <img src="p4-analysis/outputs/figures/1_category_waste_stockout_rates.png" alt="Fig 1: 카테고리별 폐기율 및 품절률" data-caption="Fig 1 · 카테고리별 폐기율 및 품절률 현황 (3000x1500px)" class="zoomable-fig w-full object-contain transition-transform duration-200 group-hover:scale-[1.005]">
+                    </div>
                 </div>
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 shadow-xs">
-                    <span class="text-xs font-bold text-slate-600">Fig 2 · 기존 발주 대비 정책별 핵심 성과 개선율</span>
-                    <img src="p4-analysis/outputs/figures/7_policy_improvement_effect.png" alt="정책별 개선율" class="mt-3 rounded-xl border border-slate-200 bg-white shadow-xs">
+
+                <!-- Fig 2: Category Loss Amounts -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs hover-lift">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-slate-200/80">
+                        <span class="text-sm font-bold text-slate-900">Fig 2 · 카테고리별 재고 불균형 손실 규모 비교</span>
+                        <span class="text-[11px] text-slate-500 font-medium">🔍 클릭 시 원본 확대</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">원가 기준 정육(3.98억 원) 및 수산(3.13억 원)의 폐기 손실액 집중도(전체 폐기 손실의 65.3%)를 보여줍니다.</p>
+                    <div class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs cursor-zoom-in group">
+                        <img src="p4-analysis/outputs/figures/2_category_loss_amounts.png" alt="Fig 2: 카테고리별 손실 금액 현황" data-caption="Fig 2 · 카테고리별 손실 금액 현황 (3000x1500px)" class="zoomable-fig w-full object-contain transition-transform duration-200 group-hover:scale-[1.005]">
+                    </div>
+                </div>
+
+                <!-- Fig 3: Event Forecast Error -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs hover-lift">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-slate-200/80">
+                        <span class="text-sm font-bold text-slate-900">Fig 3 · 이벤트 조건별 기존 시스템 예측 오차 (MAPE &amp; Bias)</span>
+                        <span class="text-[11px] text-slate-500 font-medium">🔍 클릭 시 원본 확대</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">공휴일+프로모션 복합 이벤트 시 기존 시스템이 일평균 -193.73개 과소예측(MAPE 44.67%)하는 결함을 진단합니다.</p>
+                    <div class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs cursor-zoom-in group">
+                        <img src="p4-analysis/outputs/figures/3_event_forecast_error.png" alt="Fig 3: 이벤트 유형별 기존 시스템 예측 오차" data-caption="Fig 3 · 이벤트 유형별 기존 시스템 예측 오차 (3600x1500px)" class="zoomable-fig w-full object-contain transition-transform duration-200 group-hover:scale-[1.005]">
+                    </div>
+                </div>
+
+                <!-- Fig 4: Model Metric Comparison -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs hover-lift">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-slate-200/80">
+                        <span class="text-sm font-bold text-slate-900">Fig 4 · 6월 테스트 세트 머신러닝 모델별 예측 성능 비교</span>
+                        <span class="text-[11px] text-slate-500 font-medium">🔍 클릭 시 원본 확대</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">기존 시스템(Baseline) 대비 RandomForest 및 HistGradientBoosting의 6월 MAPE(%), MAE(개), RMSE(개) 개선 폭을 대조합니다.</p>
+                    <div class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs cursor-zoom-in group">
+                        <img src="p4-analysis/outputs/figures/4_model_metric_comparison.png" alt="Fig 4: 머신러닝 다중 모델 평가 지표 비교" data-caption="Fig 4 · 머신러닝 다중 모델 평가 지표 비교 (3000x1500px)" class="zoomable-fig w-full object-contain transition-transform duration-200 group-hover:scale-[1.005]">
+                    </div>
+                </div>
+
+                <!-- Fig 5: Daily Demand Trajectory -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs hover-lift">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-slate-200/80">
+                        <span class="text-sm font-bold text-slate-900">Fig 5 · 2026년 6월 일별 실제 수요 vs 모델별 예측 궤적 (핵심 시계열 검증)</span>
+                        <span class="text-[11px] text-blue-700 font-semibold bg-blue-50 px-2 py-0.5 rounded border border-blue-200">🔍 클릭 시 확대</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">6월 미지 테스트 세트(1,800건) 대상 실제 수요(검은 선)와 HistGradientBoosting(파란선), RandomForest(녹색선), Baseline(붉은 점선)의 일별 추세입니다.</p>
+                    <div class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs cursor-zoom-in group">
+                        <img src="p4-analysis/outputs/figures/5_actual_vs_predicted_demand.png" alt="Fig 5: 2026년 6월 일별 실제 수요 vs 모델별 예측 궤적" data-caption="Fig 5 · 2026년 6월 일별 실제 수요 vs 모델별 예측 궤적 (3300x1500px 초고해상도)" class="zoomable-fig w-full object-contain transition-transform duration-200 group-hover:scale-[1.005]">
+                    </div>
+                </div>
+
+                <!-- Fig 6: Policy Profit Comparison -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs hover-lift">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-slate-200/80">
+                        <span class="text-sm font-bold text-slate-900">Fig 6 · 발주 정책별 총이익 비교 (5대 시뮬레이션 정책 종합)</span>
+                        <span class="text-[11px] text-slate-500 font-medium">🔍 클릭 시 원본 확대</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">정책 1(8.46억 원)부터 정책 5(9.64억 원)까지 발주량 감소와 폐기 원가 절감을 통한 순이익 극대화 구조를 비교합니다.</p>
+                    <div class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs cursor-zoom-in group">
+                        <img src="p4-analysis/outputs/figures/6_policy_profit_comparison.png" alt="Fig 6: 발주 정책별 총이익 비교" data-caption="Fig 6 · 발주 정책별 총이익 비교 (3300x1500px 초고해상도)" class="zoomable-fig w-full object-contain transition-transform duration-200 group-hover:scale-[1.005]">
+                    </div>
+                </div>
+
+                <!-- Fig 7: Policy Improvement Effect -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs hover-lift">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-slate-200/80">
+                        <span class="text-sm font-bold text-slate-900">Fig 7 · 기존 발주 대비 정책별 핵심 성과 개선율 (폐기절감 및 순이익 개선)</span>
+                        <span class="text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">🔍 클릭 시 확대</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">정책 5(HGB + Newsvendor) 도입 시 기존 실제 발주 대비 폐기손실액 53.09% 절감 및 총이익 +13.96% 개선 효과를 직관적으로 비교합니다.</p>
+                    <div class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs cursor-zoom-in group">
+                        <img src="p4-analysis/outputs/figures/7_policy_improvement_effect.png" alt="Fig 7: 기존 발주 대비 정책별 핵심 성과 개선율" data-caption="Fig 7 · 기존 발주 대비 정책별 핵심 성과 개선율 (2700x1500px 초고해상도)" class="zoomable-fig w-full object-contain transition-transform duration-200 group-hover:scale-[1.005]">
+                    </div>
                 </div>
             </div>
         </section>
@@ -562,7 +641,7 @@
                         <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
                             <span class="font-semibold text-slate-900 block text-[11px]">미디어 원본 파일:</span>
                             <div class="flex flex-wrap items-center gap-2 text-[11px]">
-                                <a href="p4_assets/video/p4_new_motion.mp4" target="_blank" class="text-blue-700 hover:underline">Full HD MP4 영상 (33.8MB) ↗</a>
+                                <a href="p4_assets/video/p4_new_motion.mp4" target="_blank" class="text-blue-700 hover:underline">Full HD MP4 영상 (12.3MB) ↗</a>
                                 <span class="text-slate-300">·</span>
                                 <a href="assets/audio/p4_ambient_bgm.wav" download class="text-slate-700 hover:underline">BGM 음원 WAV ↓</a>
                                 <span class="text-slate-300">·</span>
@@ -577,6 +656,54 @@
     </main>
 
     <div id="site-footer"></div>
+
+    <!-- High-Resolution Figure Lightbox Modal -->
+    <div id="fig-lightbox" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 p-4 sm:p-6 backdrop-blur-xs transition-opacity duration-200" role="dialog" aria-modal="true" aria-label="분석 그래프 원본 확대 보기">
+        <div class="relative max-w-6xl w-full max-h-[92vh] flex flex-col items-center">
+            <button id="fig-lightbox-close" type="button" class="absolute -top-10 right-0 text-white hover:text-blue-400 text-sm font-semibold flex items-center gap-1 bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full transition" aria-label="닫기">
+                <span>✕ 닫기 (ESC)</span>
+            </button>
+            <div class="w-full flex items-center justify-center overflow-hidden rounded-2xl bg-white shadow-2xl p-2 border border-slate-200">
+                <img id="fig-lightbox-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full object-contain">
+            </div>
+            <p id="fig-lightbox-caption" class="mt-3 text-center text-xs sm:text-sm font-medium text-slate-100 bg-slate-900/90 px-4 py-2 rounded-xl max-w-3xl border border-white/10"></p>
+        </div>
+    </div>
+
     <script src="assets/shared.js"></script>
+    <script>
+        (function () {
+            const modal = document.getElementById('fig-lightbox');
+            const modalImg = document.getElementById('fig-lightbox-img');
+            const modalCap = document.getElementById('fig-lightbox-caption');
+            const closeBtn = document.getElementById('fig-lightbox-close');
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modalImg.src = '';
+            }
+
+            document.querySelectorAll('.zoomable-fig').forEach(img => {
+                img.addEventListener('click', () => {
+                    modalImg.src = img.src;
+                    modalImg.alt = img.alt;
+                    modalCap.textContent = img.dataset.caption || img.alt;
+                    modal.classList.remove('hidden');
+                });
+            });
+
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

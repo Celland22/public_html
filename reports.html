@@ -115,29 +115,39 @@
                 </div>
             </div>
 
-            <!-- 본문 미리보기 (접을 수 있는 가독성 중심 리더) -->
-            <details class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 group" open>
-                <summary class="flex cursor-pointer items-center justify-between text-xs font-semibold text-slate-800 focus:outline-none">
+            <!-- 본문 미리보기 (접힌 상태 기본값, 클릭 시 15~16px 편안한 본문 리더 펼침) -->
+            <details class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 group transition">
+                <summary class="flex cursor-pointer items-center justify-between text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none list-none">
                     <span class="flex items-center gap-2">
                         <span class="h-2 w-2 rounded-full bg-blue-600"></span>
-                        <span class="text-sm font-bold text-slate-900">보고서 본문 서론 및 방법론 발췌 (18,193자 원본 중 핵심 부분)</span>
+                        <span class="text-sm font-bold text-slate-900">보고서 본문 서론 및 분석 방법론 발췌 (18,193자 원본 발췌)</span>
                     </span>
-                    <span class="text-xs text-blue-700 group-open:hidden">펼쳐보기 ↓</span>
-                    <span class="text-xs text-slate-400 hidden group-open:inline">접기 ↑</span>
+                    <span class="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 group-open:hidden shadow-xs hover:bg-blue-100 transition">
+                        <span>본문 보기 ↓</span>
+                    </span>
+                    <span class="hidden group-open:inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 shadow-xs hover:bg-slate-50 transition">
+                        <span>본문 접기 ↑</span>
+                    </span>
                 </summary>
-                <div class="mt-4 pt-3 border-t border-slate-200/80 max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 text-xs sm:text-[13px] leading-relaxed text-slate-700 shadow-inner space-y-3 font-sans">
-                    <p class="font-bold text-slate-900 text-sm">I. 서론 (Introduction) — 1.1 보고서의 배경 및 목적 (2026년 비즈니스 환경과 HR의 위상 변화)</p>
-                    <p>
-                        2026년 글로벌 기업 환경은 급격한 지정학적 불확실성, 에이전틱 AI(Agentic AI)의 전사적 확산, 그리고 원격·하이브리드 근무의 제도적 안착이라는 복합적인 변곡점에 직면해 있다. 과거 전통적인 인사관리(HRM)가 급여 지급, 근태 관리, 노무 규정 준수 등 관리적·운영적 기능에 집중했다면, 현대의 HR은 기업의 전략적 생존과 직결된 핵심 가치 창출 동력으로 재정의되고 있다.
-                    </p>
-                    <p class="font-bold text-slate-900 text-sm">1.2 글로벌 경영 컨설팅 관점의 분석 방법론 (정량·정성 교차 검증)</p>
-                    <p>
-                        본 보고서는 글로벌 컨설팅 펌의 엄밀한 방법론을 준용하여 정량적 데이터(Quantitative Data)와 정성적 프레임워크(Qualitative Framework)를 교차 검증한다. Gartner, Deloitte, Forbes, NACE, World Economic Forum(WEF) 등 세계적 연구기관의 최신 2026 리포트를 1차 자료로 활용하며, 수치적 추정치와 산업계 모범 사례(Best Practices)를 다각도로 대조한다.
-                    </p>
-                    <p class="font-bold text-slate-900 text-sm">1.3 프라이버시 및 윤리 준수 원칙 (GDPR, HIPAA 가이드라인 적용)</p>
-                    <p>
-                        인사 데이터는 근로자의 민감한 개인정보를 포함하므로 유럽 일반개인정보보호법(GDPR Article 22: 자동화된 의사결정 제한) 및 미국 의료정보보호법(HIPAA)의 정신을 엄격히 준수한다. 직원의 동의 없는 무단 데이터 수집과 자의적 알고리즘 평가를 배제하고, 설명 가능한 AI(XAI)와 인간 감독(Human-in-the-Loop) 원칙을 모든 프로세스의 전제 조건으로 설정한다.
-                    </p>
+                <div class="mt-4 pt-4 border-t border-slate-200/80 max-h-[500px] overflow-y-auto rounded-xl border border-slate-200 bg-white p-6 sm:p-8 text-[15px] sm:text-[16px] leading-[1.85] text-slate-700 shadow-inner space-y-4 font-sans selection:bg-blue-100">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base sm:text-lg mb-1.5">I. 서론 (Introduction) — 1.1 보고서의 배경 및 목적 (2026년 비즈니스 환경과 HR의 위상 변화)</h4>
+                        <p>
+                            2026년 글로벌 기업 환경은 급격한 지정학적 불확실성, 에이전틱 AI(Agentic AI)의 전사적 확산, 그리고 원격·하이브리드 근무의 제도적 안착이라는 복합적인 변곡점에 직면해 있다. 과거 전통적인 인사관리(HRM)가 급여 지급, 근태 관리, 노무 규정 준수 등 관리적·운영적 기능에 집중했다면, 현대의 HR은 기업의 전략적 생존과 직결된 핵심 가치 창출 동력으로 재정의되고 있다.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base sm:text-lg mb-1.5">1.2 글로벌 경영 컨설팅 관점의 분석 방법론 (정량·정성 교차 검증)</h4>
+                        <p>
+                            본 보고서는 글로벌 컨설팅 펌의 엄밀한 방법론을 준용하여 정량적 데이터(Quantitative Data)와 정성적 프레임워크(Qualitative Framework)를 교차 검증한다. Gartner, Deloitte, Forbes, NACE, World Economic Forum(WEF) 등 세계적 연구기관의 최신 2026 리포트를 1차 자료로 활용하며, 수치적 추정치와 산업계 모범 사례(Best Practices)를 다각도로 대조한다.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base sm:text-lg mb-1.5">1.3 프라이버시 및 윤리 준수 원칙 (GDPR, HIPAA 가이드라인 적용)</h4>
+                        <p>
+                            인사 데이터는 근로자의 민감한 개인정보를 포함하므로 유럽 일반개인정보보호법(GDPR Article 22: 자동화된 의사결정 제한) 및 미국 의료정보보호법(HIPAA)의 정신을 엄격히 준수한다. 직원의 동의 없는 무단 데이터 수집과 자의적 알고리즘 평가를 배제하고, 설명 가능한 AI(XAI)와 인간 감독(Human-in-the-Loop) 원칙을 모든 프로세스의 전제 조건으로 설정한다.
+                        </p>
+                    </div>
                 </div>
             </details>
 
